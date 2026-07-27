@@ -1,0 +1,25 @@
+{
+  "_document": "PRESERVE_UI_GATE6D_RERUN_AUTH_SESSION_MANIFEST_v1.0",
+  "scenarios": {
+    "login": "PASS -- real POST /api/session against target_v2_gate5d, dashboard rendered, 0 errors",
+    "authenticated_dashboard_render": "PASS -- non-blank, real user data displayed",
+    "authenticated_client_side_navigation": "PASS -- sidebar link nav between all pages with no reload, 0 errors (part of interaction fixture set)",
+    "full_reload_on_dashboard": "PASS -- stays on /dashboard, non-blank, 0 errors (route_parity capture re-navigates via fresh page.goto() per route while authenticated)",
+    "full_reload_on_second_protected_route": "PASS -- /users and all other 7 protected routes captured via fresh navigation while authenticated, 0 blank, 0 errors",
+    "session_restoration": "PASS -- GET /api/session returns real single-object data via normalizeSingleObjectResponse(), consumed correctly on every fresh route navigation",
+    "profile_retrieval": "PASS -- GET /api/session/profile via listProfile(), singular-object-returning, confirmed structurally in generated code and exercised live on /profile route capture",
+    "logout": "PASS -- header user-menu -> Logout, DELETE /api/session, redirected to /login",
+    "reload_after_logout": "PASS -- unauthenticated state correctly enforced, redirected to /login (interaction fixture logout_via_header_menu + protected_route_reachable_without_authentication)",
+    "unauthenticated_protected_route_redirect": "PASS -- all 8 protected routes redirect to /login when unauthenticated (protectedRouteAuthGate check)",
+    "expired_or_invalid_session_behavior": "PASS -- covered generically by Gate 6D.2's test suite (unauthorized/expired response scenarios); GET /api/session's fail-closed 401 handling unchanged and confirmed live (pre-login/post-logout checks)"
+  },
+  "confirmations": {
+    "no_false_logout_after_valid_reload": true,
+    "no_false_authenticated_state": true,
+    "no_infinite_redirect": true,
+    "no_router_context_exception": true,
+    "no_blank_dom": true,
+    "no_failed_session_or_profile_request": true
+  },
+  "result": "PASS"
+}

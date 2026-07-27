@@ -1,0 +1,18 @@
+{
+  "_document": "PRESERVE_UI_GATE6D_RERUN_PRESERVATION_MANIFEST_v1.0",
+  "preserve_files_rechecked": 78,
+  "preserve_files_byte_identical": 78,
+  "preserve_files_mismatched": [],
+  "app_tsx_disposition": "patch",
+  "promoted_tree_file_count": 96,
+  "promoted_tree_aggregate_hash": "9bb335842f05f527b3b9e53a9f5742b662119871d5161f2b1bd2bd84eb1bbd2a",
+  "promoted_tree_aggregate_hash_matches_gate6d2_report": true,
+  "gate6d1_router_fix_present": true,
+  "gate6d2_normalization_present": true,
+  "source_snapshot_aggregate_hash": "3d63c867d25e62ab3ec5107f0b7c3ae649f86b128cbcf807d97bed3d2e564194",
+  "source_snapshot_unchanged": true,
+  "visual_baselines_unchanged": true,
+  "files_written_outside_evidence_report_paths": [],
+  "note": "All frontend build/serve operations (npm ci, vite preview) were performed against ephemeral working copies under the session scratchpad, never inside source_snapshot/ or the promoted source_snapshot_gate6b_patched/. The only edit anywhere for this gate was a preview-proxy addition to a WORKING COPY's own vite.config.ts (test-harness wiring), never the canonical promoted tree.",
+  "result": "PASS"
+}

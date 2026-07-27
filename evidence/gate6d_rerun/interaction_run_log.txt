@@ -1,0 +1,130 @@
+=== PRISTINE ===
+[pristine] PASS  protected_route_reachable_without_authentication  pristine: no guard, dashboard rendered directly, url=http://localhost:4173/dashboard
+[pristine] PASS  login_submit_valid_credentials  toast=true url=http://localhost:4173/dashboard
+[pristine] PASS  login_toggle_password_visibility  password -> text
+[pristine] PASS  login_submit_missing_password_blocked_by_html5_validation  stillOnLogin=true valid=false
+[pristine] PASS  global_nav_sidebar_dashboard_link  navigated to /dashboard
+[pristine] PASS  global_nav_sidebar_users_link  navigated to /users
+[pristine] PASS  global_nav_sidebar_administrators_link  
+[pristine] PASS  global_nav_sidebar_groups_link  
+[pristine] PASS  global_nav_sidebar_messages_link  
+[pristine] PASS  global_nav_sidebar_activities_link  
+[pristine] PASS  global_nav_sidebar_import_export_link  
+[pristine] PASS  global_nav_sidebar_collapse_toggle  before=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-64 after=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-16
+[pristine] PASS  dashboard_create_activity_button  
+[pristine] PASS  dashboard_send_message_button  
+[pristine] PASS  dashboard_view_unassigned_users_button  http://localhost:4173/users?filter=unassigned
+[pristine] PASS  global_nav_header_notifications_popover  popover count=1
+[pristine] PASS  global_nav_header_user_menu_profile_link  
+[pristine] PASS  mobile_hamburger_menu_open  drawer open=true
+[pristine] PASS  mobile_nav_link_closes_drawer  openedBefore=true openedAfter=false
+[pristine] PASS  users_search_filter  before=5 after=1
+[pristine] PASS  users_status_filter  rows=2
+[pristine] PASS  users_create_dialog_validation_and_success  toast=true dialogOpen=1
+[pristine] PASS  users_create_dialog_success  toast=true before=5 after=6
+[pristine] PASS  users_edit_dialog  toast=true rowText=	Edited Name QA	john@example.com	+1 234 
+[pristine] PASS  users_view_details_dialog  John Smith
+
+john@example.com
+
+Phone
++1 234 567 8900
+Guest Type
+VIP
+Group
+Unassig
+[pristine] PASS  users_assign_group_dialog  
+[pristine] PASS  users_contact_user_dialog  
+[pristine] PASS  users_row_select_and_bulk_assign  
+[pristine] PASS  users_export_selected_csv_download  users_export.csv
+[pristine] PASS  users_delete_confirm_dialog  toast=true before=5 after=4
+[pristine] PASS  groups_search_and_type_filter  before=5 after=1
+[pristine] PASS  groups_manage_members_toast_only  
+[pristine] PASS  groups_create_dialog  val=true success=true before=5 after=6
+[pristine] PASS  groups_bulk_delete  before=5 after=3
+[pristine] PASS  groups_delete_confirm_dialog  before=5 after=4
+[pristine] PASS  administrators_search_and_role_filter  before=3 after=1
+[pristine] PASS  administrators_send_message_toast_only  expected=/Email sent/i (approved difference for this fixture)
+[pristine] PASS  administrators_create_dialog  before=3 after=4
+[pristine] PASS  administrators_edit_dialog  
+[pristine] PASS  administrators_delete_confirm_dialog  before=3 after=2
+[pristine] PASS  activities_search_and_category_filter  
+[pristine] PASS  activities_create_dialog_validation_and_success  val=true success=true
+[pristine] PASS  activities_edit_dialog  
+[pristine] PASS  activities_delete_confirm_dialog  
+[pristine] PASS  messages_search_and_filters  rows=1
+[pristine] PASS  messages_compose_dialog_validation_and_success  val=true success=true
+[pristine] PASS  messages_send_now_action  expected=/Message sent/i (approved difference for this fixture)
+[pristine] PASS  messages_delete_confirm_dialog  before=5 after=4
+[pristine] PASS  import_export_download_template_button  
+[pristine] PASS  import_export_export_dataset_button  
+[pristine] PASS  import_export_file_upload_processing_to_completed  toast=true completedText=3
+[pristine] PASS  profile_edit_and_save  
+[pristine] PASS  profile_reset_button  original=QA Profile Name after=QA Profile Name
+[pristine] PASS  logout_via_header_menu  
+=== REGENERATED ===
+[regenerated] PASS  protected_route_reachable_without_authentication  regenerated: approved route-guard redirect, url=http://localhost:4174/login
+[regenerated] PASS  login_submit_valid_credentials  toast=true url=http://localhost:4174/dashboard
+[regenerated] PASS  login_toggle_password_visibility  password -> text
+[regenerated] PASS  login_submit_missing_password_blocked_by_html5_validation  stillOnLogin=true valid=false
+[regenerated] PASS  global_nav_sidebar_dashboard_link  navigated to /dashboard
+[regenerated] PASS  global_nav_sidebar_users_link  navigated to /users
+[regenerated] PASS  global_nav_sidebar_administrators_link  
+[regenerated] PASS  global_nav_sidebar_groups_link  
+[regenerated] PASS  global_nav_sidebar_messages_link  
+[regenerated] PASS  global_nav_sidebar_activities_link  
+[regenerated] PASS  global_nav_sidebar_import_export_link  
+[regenerated] PASS  global_nav_sidebar_collapse_toggle  before=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-64 after=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-16
+[regenerated] PASS  dashboard_create_activity_button  
+[regenerated] PASS  dashboard_send_message_button  
+[regenerated] PASS  dashboard_view_unassigned_users_button  http://localhost:4174/users?filter=unassigned
+[regenerated] PASS  global_nav_header_notifications_popover  popover count=1
+[regenerated] PASS  global_nav_header_user_menu_profile_link  
+[regenerated] PASS  mobile_hamburger_menu_open  drawer open=true
+[regenerated] PASS  mobile_nav_link_closes_drawer  openedBefore=true openedAfter=false
+[regenerated] PASS  users_search_filter  before=5 after=1
+[regenerated] PASS  users_status_filter  rows=2
+[regenerated] PASS  users_create_dialog_validation_and_success  toast=true dialogOpen=1
+[regenerated] PASS  users_create_dialog_success  toast=true before=5 after=6
+[regenerated] PASS  users_edit_dialog  toast=true rowText=	Edited Name QA	john@example.com	+1 234 
+[regenerated] PASS  users_view_details_dialog  Edited Name QA
+
+john@example.com
+
+Phone
++1 234 567 8900
+Guest Type
+VIP
+Group
+Una
+[regenerated] PASS  users_assign_group_dialog  
+[regenerated] PASS  users_contact_user_dialog  
+[regenerated] PASS  users_row_select_and_bulk_assign  
+[regenerated] PASS  users_export_selected_csv_download  users_export.csv
+[regenerated] PASS  users_delete_confirm_dialog  toast=true before=6 after=5
+[regenerated] PASS  groups_search_and_type_filter  before=5 after=1
+[regenerated] PASS  groups_manage_members_toast_only  
+[regenerated] PASS  groups_create_dialog  val=true success=true before=5 after=6
+[regenerated] PASS  groups_bulk_delete  before=6 after=4
+[regenerated] PASS  groups_delete_confirm_dialog  before=4 after=3
+[regenerated] PASS  administrators_search_and_role_filter  before=3 after=1
+[regenerated] PASS  administrators_send_message_toast_only  expected=/not available/i (approved difference for this fixture)
+[regenerated] PASS  administrators_create_dialog  before=3 after=4
+[regenerated] PASS  administrators_edit_dialog  
+[regenerated] PASS  administrators_delete_confirm_dialog  before=4 after=3
+[regenerated] PASS  activities_search_and_category_filter  
+[regenerated] PASS  activities_create_dialog_validation_and_success  val=true success=true
+[regenerated] PASS  activities_edit_dialog  
+[regenerated] PASS  activities_delete_confirm_dialog  
+[regenerated] PASS  messages_search_and_filters  rows=1
+[regenerated] PASS  messages_compose_dialog_validation_and_success  val=true success=true
+[regenerated] PASS  messages_send_now_action  expected=/not available/i (approved difference for this fixture)
+[regenerated] PASS  messages_delete_confirm_dialog  before=6 after=5
+[regenerated] PASS  import_export_download_template_button  
+[regenerated] PASS  import_export_export_dataset_button  
+[regenerated] PASS  import_export_file_upload_processing_to_completed  toast=true completedText=3
+[regenerated] PASS  profile_edit_and_save  
+[regenerated] PASS  profile_reset_button  original= after=
+[regenerated] PASS  logout_via_header_menu  
+
+Total: 54, both-pass: 54, failing: 0

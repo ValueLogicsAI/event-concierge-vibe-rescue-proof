@@ -1,0 +1,1011 @@
+{
+  "ui_strategy": "preserve",
+  "source_root": "/Users/anthonysarno/Projects/golden-tests/event-concierge/source_snapshot",
+  "source_adapter": "react_typescript",
+  "ignore_globs": [
+    "screenshots/**",
+    ".gitignore",
+    "README.md",
+    "bun.lockb",
+    "eslint.config.js"
+  ],
+  "preserve_globs": [
+    "index.html",
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/App.css",
+    "src/index.css",
+    "src/vite-env.d.ts",
+    "src/pages/Dashboard.tsx",
+    "src/pages/ImportExport.tsx",
+    "src/pages/Index.tsx",
+    "src/pages/NotFound.tsx",
+    "src/contexts/NotificationsContext.tsx",
+    "src/components/layout/**",
+    "src/components/ui/**",
+    "src/hooks/**",
+    "src/lib/**",
+    "tailwind.config.ts",
+    "postcss.config.js",
+    "components.json",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsconfig.app.json",
+    "tsconfig.node.json",
+    "public/**"
+  ],
+  "patch_globs": [
+    "src/pages/Users.tsx",
+    "src/pages/Groups.tsx",
+    "src/pages/Activities.tsx",
+    "src/pages/Messages.tsx",
+    "src/pages/Administrators.tsx",
+    "src/pages/Profile.tsx",
+    "src/contexts/AuthContext.tsx",
+    "src/pages/Login.tsx"
+  ],
+  "replace_globs": [
+    "vite.config.ts"
+  ],
+  "allow_unsupported_files": false,
+  "protected_routes": [
+    "/dashboard",
+    "/users",
+    "/administrators",
+    "/groups",
+    "/messages",
+    "/activities",
+    "/import-export",
+    "/profile"
+  ],
+  "runtime_patches": [
+    {
+      "file": "src/pages/Users.tsx",
+      "symbol": "seed",
+      "boundary_kind": "seed_data",
+      "reason_category": "MOCK_SEED_TO_API_FETCH",
+      "replacement_source": "const seed: User[] = [];\n// Gate 6B.2: mount-time live loading is not achievable within this boundary's\n// approved span (useState<User[]>(seed) below is outside it, and no\n// useEffect-shaped boundary exists for the source adapter to target) --\n// see EVENT_CONCIERGE_GATE6B2_LIVE_BINDING_PLAN_v1.0.md \u00a72.1. All mutations\n// below now round-trip through the real, generated attendees adapter\n// (src/generated/api/attendees.ts) and reconcile local state from its response.\n",
+      "source_sha256": "831a627c09bc3b89e23e97b9d95e93d739b18ce4f1cd39145a6c1ae816b3221b",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "const seed: User[] = [\n  { id: 1, name: \"John Smith\", email: \"john@example.com\", phone: \"+1 234 567 8900\", guestType: \"VIP\", group: \"Unassigned\", requirements: [\"dietary\", \"accessibility\"], comms: [\"email\", \"whatsapp\"] },\n  { id: 2, name: \"Jane Doe\", email: \"jane@example.com\", phone: \"+1 456 789 0123\", guestType: \"Media\", group: \"Media Group\", requirements: [\"medical\"], comms: [\"email\"] },\n  { id: 3, name: \"Mike Johnson\", email: \"mike@example.com\", phone: \"+1 789 012 3456\", guestType: \"Standard\", group: \"Standard Attendees\", requirements: [], comms: [\"email\", \"whatsapp\"] },\n  { id: 4, name: \"Sophia Martinez\", email: \"sophia@example.com\", phone: \"+1 555 010 2233\", guestType: \"VIP\", group: \"VIP Attendees\", requirements: [\"dietary\"], comms: [\"email\", \"whatsapp\"] },\n  { id: 5, name: \"Liam Chen\", email: \"liam@example.com\", phone: \"+1 555 778 1122\", guestType: \"Standard\", group: \"Unassigned\", requirements: [\"accommodation\"], comms: [\"email\"] },\n];\n",
+      "approved_line_range": {
+        "line_start": 33,
+        "line_end": 39
+      },
+      "api_adapter_ref": "attendees",
+      "ui_fields": [
+        "id",
+        "name",
+        "email",
+        "phone",
+        "guestType",
+        "group",
+        "requirements",
+        "comms"
+      ]
+    },
+    {
+      "file": "src/pages/Groups.tsx",
+      "symbol": "seed",
+      "boundary_kind": "seed_data",
+      "reason_category": "MOCK_SEED_TO_API_FETCH",
+      "replacement_source": "const seed: Group[] = [];\n// Gate 6B.2: mount-time live loading is not achievable within this boundary's\n// approved span -- see EVENT_CONCIERGE_GATE6B2_LIVE_BINDING_PLAN_v1.0.md \u00a72.1.\n// Mutations below round-trip through the real, generated groups adapter\n// (src/generated/api/groups.ts); memberCount is never sent (response-only,\n// server-computed per EVENT_CONCIERGE_API_CONTRACT_v1.0.json) and is always\n// replaced with the server's live-computed value after a successful save.\n",
+      "source_sha256": "5c2e82851e1bd6ad8ccdc9d90afaee689e37b085d98772ac3ef6e482a3e65592",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "const seed: Group[] = [\n  { id: 1, name: \"VIP Attendees\", description: \"High-priority guests and speakers\", type: \"VIP\", memberCount: 25, status: \"Active\", color: \"#dc2626\", createdDate: \"2024-01-15\" },\n  { id: 2, name: \"Media Personnel\", description: \"Journalists and media representatives\", type: \"Media\", memberCount: 15, status: \"Active\", color: \"#2563eb\", createdDate: \"2024-01-20\" },\n  { id: 3, name: \"Standard Attendees\", description: \"General event participants\", type: \"Standard\", memberCount: 180, status: \"Active\", color: \"#16a34a\", createdDate: \"2024-01-10\" },\n  { id: 4, name: \"Speakers & Presenters\", description: \"Event speakers and workshop leaders\", type: \"Special\", memberCount: 12, status: \"Active\", color: \"#ca8a04\", createdDate: \"2024-01-18\" },\n  { id: 5, name: \"Archived Group\", description: \"Previous event attendees\", type: \"Archive\", memberCount: 45, status: \"Inactive\", color: \"#6b7280\", createdDate: \"2023-12-01\" },\n];\n",
+      "approved_line_range": {
+        "line_start": 21,
+        "line_end": 27
+      },
+      "api_adapter_ref": "groups",
+      "ui_fields": [
+        "id",
+        "name",
+        "description",
+        "type",
+        "memberCount",
+        "status",
+        "color",
+        "createdDate"
+      ]
+    },
+    {
+      "file": "src/pages/Activities.tsx",
+      "symbol": "seed",
+      "boundary_kind": "seed_data",
+      "reason_category": "MOCK_SEED_TO_API_FETCH",
+      "replacement_source": "const seed: Activity[] = [];\n// Gate 6B.2: mount-time live loading is not achievable within this boundary's\n// approved span -- see EVENT_CONCIERGE_GATE6B2_LIVE_BINDING_PLAN_v1.0.md \u00a72.1.\n// Mutations below round-trip through the real, generated activities adapter\n// (src/generated/api/activities.ts).\n",
+      "source_sha256": "659f15cc2bd092a2d65aca5ef00336809a251c68e07559aeb3a8a0aa47034e34",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "const seed: Activity[] = [\n  { id: 1, title: \"Welcome Reception\", description: \"Opening night cocktails and meet & greet.\", date: \"Thu, Sep 5\", time: \"19:00\", location: \"Grand Ballroom\", category: \"Hospitality\", attendees: 124 },\n  { id: 2, title: \"F1 Practice Session\", description: \"Track-side viewing of Friday practice.\", date: \"Fri, Sep 6\", time: \"14:00\", location: \"Monaco Circuit\", category: \"Sports\", attendees: 89 },\n  { id: 3, title: \"Gala Dinner\", description: \"Black-tie evening with multi-course menu.\", date: \"Fri, Sep 6\", time: \"20:00\", location: \"Hotel de Paris\", category: \"Dining\", attendees: 156 },\n  { id: 4, title: \"Pit Lane Tour\", description: \"Exclusive VIP walk-through of the pit lane.\", date: \"Sat, Sep 7\", time: \"10:00\", location: \"Paddock Club\", category: \"VIP\", attendees: 32 },\n];\n",
+      "approved_line_range": {
+        "line_start": 19,
+        "line_end": 24
+      },
+      "api_adapter_ref": "activities",
+      "ui_fields": [
+        "id",
+        "title",
+        "description",
+        "date",
+        "time",
+        "location",
+        "category",
+        "attendees"
+      ]
+    },
+    {
+      "file": "src/pages/Messages.tsx",
+      "symbol": "seed",
+      "boundary_kind": "seed_data",
+      "reason_category": "MOCK_SEED_TO_API_FETCH",
+      "replacement_source": "const seed: Message[] = [];\n// Gate 6B.2: mount-time live loading is not achievable within this boundary's\n// approved span -- see EVENT_CONCIERGE_GATE6B2_LIVE_BINDING_PLAN_v1.0.md \u00a72.1.\n// Mutations below round-trip through the real, generated messages adapter\n// (src/generated/api/messages.ts). sentDate/deliveryRate/openRate are never\n// sent (response-only, server-derived) -- see \u00a72.3 for sendNow's own,\n// separately-scoped truthful-blocked treatment (this is the blocked\n// messages.send operation, not a real dispatch).\n",
+      "source_sha256": "d6114c73f871b8be676d6114b711886dffdc0c66b59ad388d15e9ec719e75b28",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "const seed: Message[] = [\n  { id: 1, subject: \"Welcome to Event Concierge 2024\", body: \"Welcome aboard! Your itinerary is now available.\", recipient: \"All VIP Attendees\", recipientCount: 25, type: \"Email\", status: \"Sent\", sentDate: \"2024-01-20T10:30:00\", deliveryRate: \"96%\", openRate: \"78%\" },\n  { id: 2, subject: \"Schedule Update - Workshop Room Change\", body: \"Workshop B moved to Studio 4.\", recipient: \"Speaker Group\", recipientCount: 12, type: \"SMS\", status: \"Sent\", sentDate: \"2024-01-19T14:15:00\", deliveryRate: \"100%\", openRate: \"92%\" },\n  { id: 3, subject: \"Event Day Parking Instructions\", body: \"Parking details inside.\", recipient: \"All Attendees\", recipientCount: 245, type: \"Email\", status: \"Scheduled\", sentDate: \"2024-01-22T08:00:00\", deliveryRate: \"Pending\", openRate: \"Pending\" },\n  { id: 4, subject: \"Thank You & Survey Request\", body: \"Help us improve \u2014 2 min survey.\", recipient: \"Standard Attendees\", recipientCount: 180, type: \"Email\", status: \"Draft\", sentDate: null, deliveryRate: \"Draft\", openRate: \"Draft\" },\n  { id: 5, subject: \"Media Kit & Press Information\", body: \"Press materials attached.\", recipient: \"Media Personnel\", recipientCount: 15, type: \"Email\", status: \"Failed\", sentDate: \"2024-01-18T16:20:00\", deliveryRate: \"45%\", openRate: \"23%\" },\n];\n",
+      "approved_line_range": {
+        "line_start": 32,
+        "line_end": 38
+      },
+      "api_adapter_ref": "messages",
+      "ui_fields": [
+        "id",
+        "subject",
+        "body",
+        "recipient",
+        "recipientCount",
+        "type",
+        "status",
+        "sentDate",
+        "deliveryRate",
+        "openRate"
+      ]
+    },
+    {
+      "file": "src/pages/Administrators.tsx",
+      "symbol": "seed",
+      "boundary_kind": "seed_data",
+      "reason_category": "MOCK_SEED_TO_API_FETCH",
+      "replacement_source": "const seed: Admin[] = [];\n// Gate 6B.2: mount-time live loading is not achievable within this boundary's\n// approved span -- see EVENT_CONCIERGE_GATE6B2_LIVE_BINDING_PLAN_v1.0.md \u00a72.1.\n// Mutations below round-trip through the real, generated administrators\n// adapter (src/generated/api/administrators.ts); lastLogin is never sent\n// (response-only, per EVENT_CONCIERGE_API_CONTRACT_v1.0.json).\n",
+      "source_sha256": "b45d98450d9062c537b2106b10ba407fb2f1dba59fbd342d51bfc77e94effb9f",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "const seed: Admin[] = [\n  { id: 1, name: \"Alice Johnson\", email: \"alice@eventconcierge.com\", role: \"Super Admin\", status: \"Active\", lastLogin: \"2 hours ago\" },\n  { id: 2, name: \"Bob Smith\", email: \"bob@eventconcierge.com\", role: \"Event Manager\", status: \"Active\", lastLogin: \"1 day ago\" },\n  { id: 3, name: \"Carol Davis\", email: \"carol@eventconcierge.com\", role: \"Content Manager\", status: \"Inactive\", lastLogin: \"1 week ago\" },\n];\n",
+      "approved_line_range": {
+        "line_start": 20,
+        "line_end": 24
+      },
+      "api_adapter_ref": "administrators",
+      "ui_fields": [
+        "id",
+        "name",
+        "email",
+        "role",
+        "status",
+        "lastLogin"
+      ]
+    },
+    {
+      "file": "src/pages/Users.tsx",
+      "symbol": "submitForm",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.name || !form.email) {\n      toast({ title: \"Missing fields\", description: \"Name and email are required.\", variant: \"destructive\" });\n      return;\n    }\n    (async () => {\n      try {\n        const api = await import(\"@/generated/api/attendees\");\n        if (editing) {\n          const updated = await api.updateAttendees(editing.id, form as never);\n          setUsers((list) => list.map((u) => (u.id === editing.id ? { ...editing, ...form, ...updated } as User : u)));\n          toast({ title: \"User updated\", description: `${form.name} has been updated.` });\n        } else {\n          const created = await api.createAttendees(form as never);\n          setUsers((list) => [{ ...form, ...created } as User, ...list]);\n          toast({ title: \"User added\", description: `${form.name} has been added.` });\n        }\n        setFormOpen(false);\n      } catch {\n        toast({ title: \"Save failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      }\n    })();\n  };",
+      "source_sha256": "831a627c09bc3b89e23e97b9d95e93d739b18ce4f1cd39145a6c1ae816b3221b",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.name || !form.email) {\n      toast({ title: \"Missing fields\", description: \"Name and email are required.\", variant: \"destructive\" });\n      return;\n    }\n    if (editing) {\n      setUsers((list) => list.map((u) => (u.id === editing.id ? { ...editing, ...form } : u)));\n      toast({ title: \"User updated\", description: `${form.name} has been updated.` });\n    } else {\n      const id = Math.max(0, ...users.map((u) => u.id)) + 1;\n      setUsers((list) => [{ id, ...form }, ...list]);\n      toast({ title: \"User added\", description: `${form.name} has been added.` });\n    }\n    setFormOpen(false);\n  };\n",
+      "approved_line_range": {
+        "line_start": 108,
+        "line_end": 123
+      },
+      "api_adapter_ref": "attendees",
+      "ui_fields": [
+        "id",
+        "name",
+        "email",
+        "phone",
+        "guestType",
+        "group",
+        "requirements",
+        "comms"
+      ]
+    },
+    {
+      "file": "src/pages/Users.tsx",
+      "symbol": "confirmDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    const target = deleteTarget;\n    (async () => {\n      try {\n        const { deleteAttendees } = await import(\"@/generated/api/attendees\");\n        await deleteAttendees(target.id);\n        setUsers((list) => list.filter((u) => u.id !== target.id));\n        toast({ title: \"User deleted\", description: `${target.name} was removed.` });\n      } catch {\n        toast({ title: \"Delete failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setDeleteTarget(null);\n      }\n    })();\n  };",
+      "source_sha256": "831a627c09bc3b89e23e97b9d95e93d739b18ce4f1cd39145a6c1ae816b3221b",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    setUsers((list) => list.filter((u) => u.id !== deleteTarget.id));\n    toast({ title: \"User deleted\", description: `${deleteTarget.name} was removed.` });\n    setDeleteTarget(null);\n  };\n",
+      "approved_line_range": {
+        "line_start": 125,
+        "line_end": 130
+      },
+      "api_adapter_ref": "attendees",
+      "ui_fields": [
+        "id"
+      ]
+    },
+    {
+      "file": "src/pages/Users.tsx",
+      "symbol": "submitAssign",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const submitAssign = () => {\n    if (!assignTarget) return;\n    const target = assignTarget;\n    (async () => {\n      try {\n        const { createAssignGroupAttendees } = await import(\"@/generated/api/attendees\");\n        const result = await createAssignGroupAttendees(target.id, { group: assignGroup } as never);\n        setUsers((list) => list.map((u) => (u.id === target.id ? { ...u, group: (result as { group: string }).group ?? assignGroup } : u)));\n        toast({ title: \"Group assigned\", description: `${target.name} \u2192 ${assignGroup}` });\n      } catch {\n        toast({ title: \"Assign failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setAssignTarget(null);\n      }\n    })();\n  };",
+      "source_sha256": "831a627c09bc3b89e23e97b9d95e93d739b18ce4f1cd39145a6c1ae816b3221b",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const submitAssign = () => {\n    if (!assignTarget) return;\n    setUsers((list) => list.map((u) => (u.id === assignTarget.id ? { ...u, group: assignGroup } : u)));\n    toast({ title: \"Group assigned\", description: `${assignTarget.name} \u2192 ${assignGroup}` });\n    setAssignTarget(null);\n  };\n",
+      "approved_line_range": {
+        "line_start": 132,
+        "line_end": 137
+      },
+      "api_adapter_ref": "attendees",
+      "ui_fields": [
+        "id",
+        "group"
+      ]
+    },
+    {
+      "file": "src/pages/Users.tsx",
+      "symbol": "submitBulkAssign",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const submitBulkAssign = () => {\n    const ids = Array.from(selected);\n    (async () => {\n      try {\n        const { createBulkAssignGroupAttendees } = await import(\"@/generated/api/attendees\");\n        await createBulkAssignGroupAttendees({ ids, group: bulkGroup } as never);\n        setUsers((list) => list.map((u) => (selected.has(u.id) ? { ...u, group: bulkGroup } : u)));\n        toast({ title: \"Bulk assigned\", description: `${selected.size} users \u2192 ${bulkGroup}` });\n      } catch {\n        toast({ title: \"Bulk assign failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setBulkAssignOpen(false);\n        setSelected(new Set());\n      }\n    })();\n  };",
+      "source_sha256": "831a627c09bc3b89e23e97b9d95e93d739b18ce4f1cd39145a6c1ae816b3221b",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const submitBulkAssign = () => {\n    setUsers((list) => list.map((u) => (selected.has(u.id) ? { ...u, group: bulkGroup } : u)));\n    toast({ title: \"Bulk assigned\", description: `${selected.size} users \u2192 ${bulkGroup}` });\n    setBulkAssignOpen(false);\n    setSelected(new Set());\n  };\n",
+      "approved_line_range": {
+        "line_start": 156,
+        "line_end": 161
+      },
+      "api_adapter_ref": "attendees",
+      "ui_fields": [
+        "ids",
+        "group"
+      ]
+    },
+    {
+      "file": "src/pages/Groups.tsx",
+      "symbol": "submitForm",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.name) { toast({ title: \"Name required\", variant: \"destructive\" }); return; }\n    (async () => {\n      try {\n        const api = await import(\"@/generated/api/groups\");\n        const payload = { name: form.name, description: form.description, type: form.type, status: form.status, color: form.color, createdDate: form.createdDate, memberCount: undefined } as never;\n        if (editing) {\n          const updated = await api.updateGroups(editing.id, payload);\n          setGroups((list) => list.map((g) => (g.id === editing.id ? { ...editing, ...form, ...updated } as Group : g)));\n          toast({ title: \"Group updated\", description: form.name });\n        } else {\n          const created = await api.createGroups(payload);\n          setGroups((list) => [{ ...form, ...created } as Group, ...list]);\n          toast({ title: \"Group created\", description: form.name });\n        }\n        setFormOpen(false);\n      } catch {\n        toast({ title: \"Save failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      }\n    })();\n  };",
+      "source_sha256": "5c2e82851e1bd6ad8ccdc9d90afaee689e37b085d98772ac3ef6e482a3e65592",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.name) { toast({ title: \"Name required\", variant: \"destructive\" }); return; }\n    if (editing) {\n      setGroups((list) => list.map((g) => g.id === editing.id ? { ...editing, ...form } : g));\n      toast({ title: \"Group updated\", description: form.name });\n    } else {\n      const id = Math.max(0, ...groups.map((g) => g.id)) + 1;\n      setGroups((list) => [{ id, ...form }, ...list]);\n      toast({ title: \"Group created\", description: form.name });\n    }\n    setFormOpen(false);\n  };\n",
+      "approved_line_range": {
+        "line_start": 61,
+        "line_end": 73
+      },
+      "api_adapter_ref": "groups",
+      "ui_fields": [
+        "id",
+        "name",
+        "description",
+        "type",
+        "status",
+        "color",
+        "createdDate"
+      ]
+    },
+    {
+      "file": "src/pages/Groups.tsx",
+      "symbol": "confirmDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    const target = deleteTarget;\n    (async () => {\n      try {\n        const { deleteGroups } = await import(\"@/generated/api/groups\");\n        await deleteGroups(target.id);\n        setGroups((list) => list.filter((g) => g.id !== target.id));\n        toast({ title: \"Group deleted\", description: target.name });\n      } catch {\n        toast({ title: \"Delete failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setDeleteTarget(null);\n      }\n    })();\n  };",
+      "source_sha256": "5c2e82851e1bd6ad8ccdc9d90afaee689e37b085d98772ac3ef6e482a3e65592",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    setGroups((list) => list.filter((g) => g.id !== deleteTarget.id));\n    toast({ title: \"Group deleted\", description: deleteTarget.name });\n    setDeleteTarget(null);\n  };\n",
+      "approved_line_range": {
+        "line_start": 75,
+        "line_end": 80
+      },
+      "api_adapter_ref": "groups",
+      "ui_fields": [
+        "id"
+      ]
+    },
+    {
+      "file": "src/pages/Groups.tsx",
+      "symbol": "bulkDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const bulkDelete = () => {\n    const ids = Array.from(selected);\n    (async () => {\n      try {\n        const { createBulkDeleteGroups } = await import(\"@/generated/api/groups\");\n        await createBulkDeleteGroups({ ids } as never);\n        setGroups((list) => list.filter((g) => !selected.has(g.id)));\n        toast({ title: \"Groups deleted\", description: `${selected.size} groups removed.` });\n      } catch {\n        toast({ title: \"Bulk delete failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setSelected(new Set());\n      }\n    })();\n  };",
+      "source_sha256": "5c2e82851e1bd6ad8ccdc9d90afaee689e37b085d98772ac3ef6e482a3e65592",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const bulkDelete = () => {\n    setGroups((list) => list.filter((g) => !selected.has(g.id)));\n    toast({ title: \"Groups deleted\", description: `${selected.size} groups removed.` });\n    setSelected(new Set());\n  };\n",
+      "approved_line_range": {
+        "line_start": 82,
+        "line_end": 86
+      },
+      "api_adapter_ref": "groups",
+      "ui_fields": [
+        "ids"
+      ]
+    },
+    {
+      "file": "src/pages/Activities.tsx",
+      "symbol": "submitForm",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.title) { toast({ title: \"Title required\", variant: \"destructive\" }); return; }\n    (async () => {\n      try {\n        const api = await import(\"@/generated/api/activities\");\n        if (editing) {\n          const updated = await api.updateActivities(editing.id, form as never);\n          setItems((l) => l.map((a) => (a.id === editing.id ? { ...editing, ...form, ...updated } as Activity : a)));\n          toast({ title: \"Activity updated\", description: form.title });\n        } else {\n          const created = await api.createActivities(form as never);\n          setItems((l) => [{ ...form, ...created } as Activity, ...l]);\n          toast({ title: \"Activity created\", description: form.title });\n        }\n        setFormOpen(false);\n      } catch {\n        toast({ title: \"Save failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      }\n    })();\n  };",
+      "source_sha256": "659f15cc2bd092a2d65aca5ef00336809a251c68e07559aeb3a8a0aa47034e34",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.title) { toast({ title: \"Title required\", variant: \"destructive\" }); return; }\n    if (editing) {\n      setItems((l) => l.map((a) => a.id === editing.id ? { ...editing, ...form } : a));\n      toast({ title: \"Activity updated\", description: form.title });\n    } else {\n      const id = Math.max(0, ...items.map((a) => a.id)) + 1;\n      setItems((l) => [{ id, ...form }, ...l]);\n      toast({ title: \"Activity created\", description: form.title });\n    }\n    setFormOpen(false);\n  };\n",
+      "approved_line_range": {
+        "line_start": 60,
+        "line_end": 72
+      },
+      "api_adapter_ref": "activities",
+      "ui_fields": [
+        "id",
+        "title",
+        "description",
+        "date",
+        "time",
+        "location",
+        "category",
+        "attendees"
+      ]
+    },
+    {
+      "file": "src/pages/Activities.tsx",
+      "symbol": "confirmDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    const target = deleteTarget;\n    (async () => {\n      try {\n        const { deleteActivities } = await import(\"@/generated/api/activities\");\n        await deleteActivities(target.id);\n        setItems((l) => l.filter((a) => a.id !== target.id));\n        toast({ title: \"Activity deleted\", description: target.title });\n      } catch {\n        toast({ title: \"Delete failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setDeleteTarget(null);\n      }\n    })();\n  };",
+      "source_sha256": "659f15cc2bd092a2d65aca5ef00336809a251c68e07559aeb3a8a0aa47034e34",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    setItems((l) => l.filter((a) => a.id !== deleteTarget.id));\n    toast({ title: \"Activity deleted\", description: deleteTarget.title });\n    setDeleteTarget(null);\n  };\n",
+      "approved_line_range": {
+        "line_start": 74,
+        "line_end": 79
+      },
+      "api_adapter_ref": "activities",
+      "ui_fields": [
+        "id"
+      ]
+    },
+    {
+      "file": "src/pages/Messages.tsx",
+      "symbol": "submitForm",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.subject) { toast({ title: \"Subject required\", variant: \"destructive\" }); return; }\n    (async () => {\n      try {\n        const api = await import(\"@/generated/api/messages\");\n        const payload = { subject: form.subject, body: form.body, recipient: form.recipient, recipientCount: form.recipientCount, type: form.type, status: form.status, sentDate: undefined, deliveryRate: undefined, openRate: undefined } as never;\n        if (editing) {\n          const updated = await api.updateMessages(editing.id, payload);\n          setItems((l) => l.map((m) => (m.id === editing.id ? { ...editing, ...form, ...updated } as Message : m)));\n          toast({ title: \"Message updated\" });\n        } else {\n          const created = await api.createMessages(payload);\n          setItems((l) => [{ ...form, ...created } as Message, ...l]);\n          toast({ title: \"Message saved\", description: `Saved as ${form.status.toLowerCase()}.` });\n        }\n        setFormOpen(false);\n      } catch {\n        toast({ title: \"Save failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      }\n    })();\n  };",
+      "source_sha256": "d6114c73f871b8be676d6114b711886dffdc0c66b59ad388d15e9ec719e75b28",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.subject) { toast({ title: \"Subject required\", variant: \"destructive\" }); return; }\n    if (editing) {\n      setItems((l) => l.map((m) => m.id === editing.id ? { ...editing, ...form } : m));\n      toast({ title: \"Message updated\" });\n    } else {\n      const id = Math.max(0, ...items.map((m) => m.id)) + 1;\n      setItems((l) => [{ id, ...form }, ...l]);\n      toast({ title: \"Message saved\", description: form.status === \"Sent\" ? \"Message dispatched.\" : `Saved as ${form.status.toLowerCase()}.` });\n    }\n    setFormOpen(false);\n  };\n",
+      "approved_line_range": {
+        "line_start": 74,
+        "line_end": 86
+      },
+      "api_adapter_ref": "messages",
+      "ui_fields": [
+        "id",
+        "subject",
+        "body",
+        "recipient",
+        "recipientCount",
+        "type",
+        "status"
+      ]
+    },
+    {
+      "file": "src/pages/Messages.tsx",
+      "symbol": "sendNow",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const sendNow = (m: Message) => {\n    toast({ title: \"Sending is not available\", description: \"Outbound delivery is not connected in this environment; message status was not changed.\", variant: \"destructive\" });\n  };",
+      "source_sha256": "d6114c73f871b8be676d6114b711886dffdc0c66b59ad388d15e9ec719e75b28",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const sendNow = (m: Message) => {\n    setItems((l) => l.map((x) => x.id === m.id ? { ...x, status: \"Sent\", sentDate: new Date().toISOString(), deliveryRate: \"100%\", openRate: \"\u2014\" } : x));\n    toast({ title: \"Message sent\", description: m.subject });\n  };\n",
+      "approved_line_range": {
+        "line_start": 88,
+        "line_end": 91
+      },
+      "api_adapter_ref": null,
+      "ui_fields": []
+    },
+    {
+      "file": "src/pages/Messages.tsx",
+      "symbol": "confirmDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    const target = deleteTarget;\n    (async () => {\n      try {\n        const { deleteMessages } = await import(\"@/generated/api/messages\");\n        await deleteMessages(target.id);\n        setItems((l) => l.filter((m) => m.id !== target.id));\n        toast({ title: \"Message deleted\" });\n      } catch {\n        toast({ title: \"Delete failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setDeleteTarget(null);\n      }\n    })();\n  };",
+      "source_sha256": "d6114c73f871b8be676d6114b711886dffdc0c66b59ad388d15e9ec719e75b28",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    setItems((l) => l.filter((m) => m.id !== deleteTarget.id));\n    toast({ title: \"Message deleted\" });\n    setDeleteTarget(null);\n  };\n",
+      "approved_line_range": {
+        "line_start": 93,
+        "line_end": 98
+      },
+      "api_adapter_ref": "messages",
+      "ui_fields": [
+        "id"
+      ]
+    },
+    {
+      "file": "src/pages/Messages.tsx",
+      "symbol": "bulkDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const bulkDelete = () => {\n    const ids = Array.from(selected);\n    (async () => {\n      try {\n        const { createBulkDeleteMessages } = await import(\"@/generated/api/messages\");\n        await createBulkDeleteMessages({ ids } as never);\n        setItems((l) => l.filter((m) => !selected.has(m.id)));\n        toast({ title: \"Messages deleted\", description: `${selected.size} removed.` });\n      } catch {\n        toast({ title: \"Bulk delete failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setSelected(new Set());\n      }\n    })();\n  };",
+      "source_sha256": "d6114c73f871b8be676d6114b711886dffdc0c66b59ad388d15e9ec719e75b28",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const bulkDelete = () => {\n    setItems((l) => l.filter((m) => !selected.has(m.id)));\n    toast({ title: \"Messages deleted\", description: `${selected.size} removed.` });\n    setSelected(new Set());\n  };\n",
+      "approved_line_range": {
+        "line_start": 100,
+        "line_end": 104
+      },
+      "api_adapter_ref": "messages",
+      "ui_fields": [
+        "ids"
+      ]
+    },
+    {
+      "file": "src/pages/Administrators.tsx",
+      "symbol": "submitForm",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.name || !form.email) { toast({ title: \"Name and email required\", variant: \"destructive\" }); return; }\n    (async () => {\n      try {\n        const api = await import(\"@/generated/api/administrators\");\n        const payload = { name: form.name, email: form.email, role: form.role, status: form.status, lastLogin: undefined } as never;\n        if (editing) {\n          const updated = await api.updateAdministrators(editing.id, payload);\n          setItems((l) => l.map((a) => (a.id === editing.id ? { ...editing, ...form, ...updated } as Admin : a)));\n          toast({ title: \"Administrator updated\" });\n        } else {\n          const created = await api.createAdministrators(payload);\n          setItems((l) => [{ ...form, ...created } as Admin, ...l]);\n          toast({ title: \"Administrator added\", description: form.name });\n        }\n        setFormOpen(false);\n      } catch {\n        toast({ title: \"Save failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      }\n    })();\n  };",
+      "source_sha256": "b45d98450d9062c537b2106b10ba407fb2f1dba59fbd342d51bfc77e94effb9f",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const submitForm = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!form.name || !form.email) { toast({ title: \"Name and email required\", variant: \"destructive\" }); return; }\n    if (editing) {\n      setItems((l) => l.map((a) => a.id === editing.id ? { ...editing, ...form } : a));\n      toast({ title: \"Administrator updated\" });\n    } else {\n      const id = Math.max(0, ...items.map((a) => a.id)) + 1;\n      setItems((l) => [{ id, ...form }, ...l]);\n      toast({ title: \"Administrator added\", description: form.name });\n    }\n    setFormOpen(false);\n  };\n",
+      "approved_line_range": {
+        "line_start": 58,
+        "line_end": 70
+      },
+      "api_adapter_ref": "administrators",
+      "ui_fields": [
+        "id",
+        "name",
+        "email",
+        "role",
+        "status"
+      ]
+    },
+    {
+      "file": "src/pages/Administrators.tsx",
+      "symbol": "confirmDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    const target = deleteTarget;\n    (async () => {\n      try {\n        const { deleteAdministrators } = await import(\"@/generated/api/administrators\");\n        await deleteAdministrators(target.id);\n        setItems((l) => l.filter((a) => a.id !== target.id));\n        toast({ title: \"Administrator removed\" });\n      } catch {\n        toast({ title: \"Remove failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setDeleteTarget(null);\n      }\n    })();\n  };",
+      "source_sha256": "b45d98450d9062c537b2106b10ba407fb2f1dba59fbd342d51bfc77e94effb9f",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const confirmDelete = () => {\n    if (!deleteTarget) return;\n    setItems((l) => l.filter((a) => a.id !== deleteTarget.id));\n    toast({ title: \"Administrator removed\" });\n    setDeleteTarget(null);\n  };\n",
+      "approved_line_range": {
+        "line_start": 72,
+        "line_end": 77
+      },
+      "api_adapter_ref": "administrators",
+      "ui_fields": [
+        "id"
+      ]
+    },
+    {
+      "file": "src/pages/Administrators.tsx",
+      "symbol": "bulkDelete",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const bulkDelete = () => {\n    const ids = Array.from(selected);\n    (async () => {\n      try {\n        const { createBulkDeleteAdministrators } = await import(\"@/generated/api/administrators\");\n        await createBulkDeleteAdministrators({ ids } as never);\n        setItems((l) => l.filter((a) => !selected.has(a.id)));\n        toast({ title: \"Administrators removed\", description: `${selected.size} removed.` });\n      } catch {\n        toast({ title: \"Bulk remove failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      } finally {\n        setSelected(new Set());\n      }\n    })();\n  };",
+      "source_sha256": "b45d98450d9062c537b2106b10ba407fb2f1dba59fbd342d51bfc77e94effb9f",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const bulkDelete = () => {\n    setItems((l) => l.filter((a) => !selected.has(a.id)));\n    toast({ title: \"Administrators removed\", description: `${selected.size} removed.` });\n    setSelected(new Set());\n  };\n",
+      "approved_line_range": {
+        "line_start": 79,
+        "line_end": 83
+      },
+      "api_adapter_ref": "administrators",
+      "ui_fields": [
+        "ids"
+      ]
+    },
+    {
+      "file": "src/contexts/AuthContext.tsx",
+      "symbol": "login",
+      "boundary_kind": "handler_body",
+      "reason_category": "AUTH_STUB_TO_REAL_SESSION",
+      "replacement_source": "  const login = (email: string) => {\n    setUser({\n      email,\n      name: deriveName(email),\n      role: \"Super Admin\",\n      phone: \"\",\n      bio: \"\",\n    });\n  };\n",
+      "source_sha256": "4b996bdb18c3833dd890ef9b6ede72b0627ebcf3759729d16b03cd4d332aedfb",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const login = (email: string) => {\n    setUser({\n      email,\n      name: deriveName(email),\n      role: \"Super Admin\",\n      phone: \"\",\n      bio: \"\",\n    });\n  };\n",
+      "approved_line_range": {
+        "line_start": 47,
+        "line_end": 55
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null
+    },
+    {
+      "file": "src/contexts/AuthContext.tsx",
+      "symbol": "logout",
+      "boundary_kind": "handler_body",
+      "reason_category": "AUTH_STUB_TO_REAL_SESSION",
+      "replacement_source": "  const logout = () => {\n    import(\"@/generated/api/session\")\n      .then(({ deleteSession }) => deleteSession(undefined))\n      .catch(() => undefined)\n      .finally(() => setUser(null));\n  };",
+      "source_sha256": "4b996bdb18c3833dd890ef9b6ede72b0627ebcf3759729d16b03cd4d332aedfb",
+      "anchor_before": "",
+      "anchor_after": "  const updateProfile = (patch: Partial<User>) =>",
+      "expected_original_content": "  const logout = () => setUser(null);\n",
+      "approved_line_range": {
+        "line_start": 57,
+        "line_end": 57
+      },
+      "api_adapter_ref": "session",
+      "ui_fields": []
+    },
+    {
+      "file": "src/pages/Login.tsx",
+      "symbol": "handleLogin",
+      "boundary_kind": "handler_body",
+      "reason_category": "AUTH_STUB_TO_REAL_SESSION",
+      "replacement_source": "  const handleLogin = (e: React.FormEvent) => {\n    e.preventDefault();\n    setIsLoading(true);\n    (async () => {\n      if (!email || !password) {\n        toast({ title: \"Login failed\", description: \"Please enter valid credentials\", variant: \"destructive\" });\n        return;\n      }\n      try {\n        const { createSession } = await import(\"@/generated/api/session\");\n        await createSession({ email, password });\n        login(email);\n        toast({ title: \"Welcome back\", description: \"Signed in successfully.\" });\n        navigate(\"/dashboard\");\n      } catch {\n        toast({ title: \"Login failed\", description: \"Please enter valid credentials\", variant: \"destructive\" });\n      }\n    })().finally(() => setIsLoading(false));\n  };",
+      "source_sha256": "7f5e5f0725785d7f0ab88188298ee15db823999283abeceeb8c7e0dded592a56",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const handleLogin = (e: React.FormEvent) => {\n    e.preventDefault();\n    setIsLoading(true);\n    setTimeout(() => {\n      if (email && password) {\n        login(email);\n        toast({ title: \"Welcome back\", description: \"Signed in successfully.\" });\n        navigate(\"/dashboard\");\n      } else {\n        toast({ title: \"Login failed\", description: \"Please enter valid credentials\", variant: \"destructive\" });\n      }\n      setIsLoading(false);\n    }, 600);\n  };\n",
+      "approved_line_range": {
+        "line_start": 19,
+        "line_end": 32
+      },
+      "api_adapter_ref": "session",
+      "ui_fields": [
+        "email",
+        "password"
+      ]
+    },
+    {
+      "file": "src/pages/Profile.tsx",
+      "symbol": "handleSave",
+      "boundary_kind": "handler_body",
+      "reason_category": "MOCK_HANDLER_TO_API_CALL",
+      "replacement_source": "  const handleSave = (e: React.FormEvent) => {\n    e.preventDefault();\n    (async () => {\n      try {\n        const { updateProfile: apiUpdateProfile } = await import(\"@/generated/api/profile\");\n        const updated = await apiUpdateProfile({ name, phone, bio } as never);\n        updateProfile({ name: (updated as { name: string }).name ?? name, phone: (updated as { phone: string }).phone ?? phone, bio: (updated as { bio: string }).bio ?? bio });\n        toast({ title: \"Profile updated\", description: \"Your changes were saved.\" });\n      } catch {\n        toast({ title: \"Profile update failed\", description: \"Could not reach the server. Please try again.\", variant: \"destructive\" });\n      }\n    })();\n  };",
+      "source_sha256": "6632f3c29f74c5bca52dd72ce0c5d20700642e640c5068740c4ea91b34ca07ec",
+      "anchor_before": "",
+      "anchor_after": "",
+      "expected_original_content": "  const handleSave = (e: React.FormEvent) => {\n    e.preventDefault();\n    updateProfile({ name, phone, bio });\n    toast({ title: \"Profile updated\", description: \"Your changes were saved.\" });\n  };\n",
+      "approved_line_range": {
+        "line_start": 19,
+        "line_end": 23
+      },
+      "api_adapter_ref": "profile",
+      "ui_fields": [
+        "name",
+        "phone",
+        "bio"
+      ]
+    },
+    {
+      "file": "src/pages/Administrators.tsx",
+      "symbol": "administrators_send_message_menu_item",
+      "boundary_kind": "jsx_literal_span",
+      "reason_category": "SIMULATED_ACTION_TO_TRUTHFUL_BLOCK",
+      "replacement_source": "                          <DropdownMenuItem onClick={() => toast({ title: \"Sending is not available\", description: \"Outbound messaging is not connected in this environment.\", variant: \"destructive\" })}><Mail className=\"mr-2 h-4 w-4\" /> Send Message</DropdownMenuItem>",
+      "source_sha256": "b45d98450d9062c537b2106b10ba407fb2f1dba59fbd342d51bfc77e94effb9f",
+      "anchor_before": "                          <DropdownMenuItem onClick={() => openEdit(a)}><Pencil className=\"mr-2 h-4 w-4\" /> Edit</DropdownMenuItem>",
+      "anchor_after": "                          <DropdownMenuItem onClick={() => setDeleteTarget(a)} className=\"text-destructive focus:text-destructive\"><Trash2 className=\"mr-2 h-4 w-4\" /> Remove Access</DropdownMenuItem>",
+      "expected_original_content": "                          <DropdownMenuItem onClick={() => toast({ title: \"Email sent\", description: `Message to ${a.email}` })}><Mail className=\"mr-2 h-4 w-4\" /> Send Message</DropdownMenuItem>\n",
+      "approved_line_range": {
+        "line_start": 156,
+        "line_end": 156
+      },
+      "api_adapter_ref": null,
+      "ui_fields": []
+    }
+  ],
+  "additive_patches": [
+    {
+      "file": "src/App.tsx",
+      "symbol": "app_router_import_insertion",
+      "boundary_kind": "route_guard",
+      "reason_category": "ROUTE_GUARD_ADDITION",
+      "source_sha256": "5390a3acf4dbe72bf39549259b25998ec505c01b7d2f1e4c081e92f837a05a34",
+      "anchor_before": "import { AuthProvider } from \"@/contexts/AuthContext\";",
+      "anchor_after": "import { NotificationsProvider } from \"@/contexts/NotificationsContext\";",
+      "insert_content": "import { RequireAuthGate } from \"@/components/auth/RequireAuthGate\";",
+      "approved_line_range": {
+        "line_start": 6,
+        "line_end": 6
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": "require_auth_gate",
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/App.tsx",
+      "symbol": "app_router_guard_insertion",
+      "boundary_kind": "route_guard",
+      "reason_category": "ROUTE_GUARD_ADDITION",
+      "source_sha256": "5390a3acf4dbe72bf39549259b25998ec505c01b7d2f1e4c081e92f837a05a34",
+      "anchor_before": "          <BrowserRouter>",
+      "anchor_after": "            <Routes>",
+      "insert_content": "            <RequireAuthGate protectedRoutes={[\"/dashboard\",\"/users\",\"/administrators\",\"/groups\",\"/messages\",\"/activities\",\"/import-export\",\"/profile\"]} redirectTo=\"/login\" />",
+      "approved_line_range": {
+        "line_start": 29,
+        "line_end": 29
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Users.tsx",
+      "symbol": "mount_load_effect",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "831a627c09bc3b89e23e97b9d95e93d739b18ce4f1cd39145a6c1ae816b3221b",
+      "anchor_before": "  }, [searchParams]);",
+      "anchor_after": "",
+      "insert_content": "  useEffect(() => {\n    import(\"@/generated/api/attendees\")\n      .then(({ listAttendees }) => listAttendees())\n      .then((rows) => setUsers(rows as User[]))\n      .catch(() => undefined);\n  }, []);",
+      "approved_line_range": {
+        "line_start": 60,
+        "line_end": 60
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Groups.tsx",
+      "symbol": "mount_load_effect_import",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "5c2e82851e1bd6ad8ccdc9d90afaee689e37b085d98772ac3ef6e482a3e65592",
+      "anchor_before": "import { useMemo, useState } from \"react\";",
+      "anchor_after": "import { Search, MoreHorizontal, Users as UsersIcon, Plus, Eye, Pencil, Trash2, UserPlus } from \"lucide-react\";",
+      "insert_content": "import { useEffect } from \"react\";",
+      "approved_line_range": {
+        "line_start": 1,
+        "line_end": 1
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Groups.tsx",
+      "symbol": "mount_load_effect",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "5c2e82851e1bd6ad8ccdc9d90afaee689e37b085d98772ac3ef6e482a3e65592",
+      "anchor_before": "  const [deleteTarget, setDeleteTarget] = useState<Group | null>(null);",
+      "anchor_after": "",
+      "insert_content": "  useEffect(() => {\n    import(\"@/generated/api/groups\")\n      .then(({ listGroups }) => listGroups())\n      .then((rows) => setGroups(rows as Group[]))\n      .catch(() => undefined);\n  }, []);",
+      "approved_line_range": {
+        "line_start": 43,
+        "line_end": 43
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Activities.tsx",
+      "symbol": "mount_load_effect_import",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "659f15cc2bd092a2d65aca5ef00336809a251c68e07559aeb3a8a0aa47034e34",
+      "anchor_before": "import { useMemo, useState } from \"react\";",
+      "anchor_after": "import { AdminLayout } from \"@/components/layout/AdminLayout\";",
+      "insert_content": "import { useEffect } from \"react\";",
+      "approved_line_range": {
+        "line_start": 1,
+        "line_end": 1
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Activities.tsx",
+      "symbol": "mount_load_effect",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "659f15cc2bd092a2d65aca5ef00336809a251c68e07559aeb3a8a0aa47034e34",
+      "anchor_before": "  const [deleteTarget, setDeleteTarget] = useState<Activity | null>(null);",
+      "anchor_after": "",
+      "insert_content": "  useEffect(() => {\n    import(\"@/generated/api/activities\")\n      .then(({ listActivities }) => listActivities())\n      .then((rows) => setItems(rows as Activity[]))\n      .catch(() => undefined);\n  }, []);",
+      "approved_line_range": {
+        "line_start": 46,
+        "line_end": 46
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Messages.tsx",
+      "symbol": "mount_load_effect_import",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "d6114c73f871b8be676d6114b711886dffdc0c66b59ad388d15e9ec719e75b28",
+      "anchor_before": "import { useMemo, useState } from \"react\";",
+      "anchor_after": "import { Search, MoreHorizontal, Send, MessageSquare, Eye, Trash2, Clock, Pencil, Forward } from \"lucide-react\";",
+      "insert_content": "import { useEffect } from \"react\";",
+      "approved_line_range": {
+        "line_start": 1,
+        "line_end": 1
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Messages.tsx",
+      "symbol": "mount_load_effect",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "d6114c73f871b8be676d6114b711886dffdc0c66b59ad388d15e9ec719e75b28",
+      "anchor_before": "  const [deleteTarget, setDeleteTarget] = useState<Message | null>(null);",
+      "anchor_after": "",
+      "insert_content": "  useEffect(() => {\n    import(\"@/generated/api/messages\")\n      .then(({ listMessages }) => listMessages())\n      .then((rows) => setItems(rows as Message[]))\n      .catch(() => undefined);\n  }, []);",
+      "approved_line_range": {
+        "line_start": 55,
+        "line_end": 55
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Administrators.tsx",
+      "symbol": "mount_load_effect_import",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "b45d98450d9062c537b2106b10ba407fb2f1dba59fbd342d51bfc77e94effb9f",
+      "anchor_before": "import { useMemo, useState } from \"react\";",
+      "anchor_after": "import { Search, MoreHorizontal, Mail, Shield, UserPlus, Trash2, Pencil, Eye } from \"lucide-react\";",
+      "insert_content": "import { useEffect } from \"react\";",
+      "approved_line_range": {
+        "line_start": 1,
+        "line_end": 1
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Administrators.tsx",
+      "symbol": "mount_load_effect",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "b45d98450d9062c537b2106b10ba407fb2f1dba59fbd342d51bfc77e94effb9f",
+      "anchor_before": "  const [deleteTarget, setDeleteTarget] = useState<Admin | null>(null);",
+      "anchor_after": "",
+      "insert_content": "  useEffect(() => {\n    import(\"@/generated/api/administrators\")\n      .then(({ listAdministrators }) => listAdministrators())\n      .then((rows) => setItems(rows as Admin[]))\n      .catch(() => undefined);\n  }, []);",
+      "approved_line_range": {
+        "line_start": 40,
+        "line_end": 40
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/contexts/AuthContext.tsx",
+      "symbol": "session_rehydrate_effect",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "4b996bdb18c3833dd890ef9b6ede72b0627ebcf3759729d16b03cd4d332aedfb",
+      "anchor_before": "  }, [user]);",
+      "anchor_after": "",
+      "insert_content": "  useEffect(() => {\n    let cancelled = false;\n    import(\"@/generated/api/session\")\n      .then(({ listSession }) => listSession())\n      .then((result) => { if (!cancelled) setUser(result as User); })\n      .catch(() => { if (!cancelled) setUser(null); });\n    return () => { cancelled = true; };\n  }, []);",
+      "approved_line_range": {
+        "line_start": 45,
+        "line_end": 45
+      },
+      "api_adapter_ref": "session",
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Profile.tsx",
+      "symbol": "profile_mount_effect_import",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "6632f3c29f74c5bca52dd72ce0c5d20700642e640c5068740c4ea91b34ca07ec",
+      "anchor_before": "import { useState } from \"react\";",
+      "anchor_after": "import { AdminLayout } from \"@/components/layout/AdminLayout\";",
+      "insert_content": "import { useEffect } from \"react\";",
+      "approved_line_range": {
+        "line_start": 1,
+        "line_end": 1
+      },
+      "api_adapter_ref": null,
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    },
+    {
+      "file": "src/pages/Profile.tsx",
+      "symbol": "profile_mount_effect",
+      "boundary_kind": "lifecycle_mount",
+      "reason_category": "LIFECYCLE_MOUNT_INSERTION",
+      "source_sha256": "6632f3c29f74c5bca52dd72ce0c5d20700642e640c5068740c4ea91b34ca07ec",
+      "anchor_before": "  const [bio, setBio] = useState(user?.bio ?? \"\");",
+      "anchor_after": "",
+      "insert_content": "  useEffect(() => {\n    let cancelled = false;\n    import(\"@/generated/api/profile\")\n      .then(({ listProfile }) => listProfile())\n      .then((result) => {\n        if (cancelled) return;\n        const profile = result as { name?: string; phone?: string; bio?: string };\n        if (profile.name !== undefined) setName(profile.name);\n        if (profile.phone !== undefined) setPhone(profile.phone);\n        if (profile.bio !== undefined) setBio(profile.bio);\n      })\n      .catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);",
+      "approved_line_range": {
+        "line_start": 17,
+        "line_end": 17
+      },
+      "api_adapter_ref": "profile",
+      "ui_fields": null,
+      "generated_component_ref": null,
+      "lifecycle_binding_ref": null
+    }
+  ],
+  "field_mappings": {
+    "attendees": {
+      "id": "id",
+      "name": "name",
+      "email": "email",
+      "phone": "phone",
+      "guestType": "guest_type",
+      "group": "group",
+      "requirements": "requirements",
+      "comms": "comms",
+      "ids": "ids",
+      "updatedCount": "updated_count",
+      "deletedCount": "deleted_count"
+    },
+    "groups": {
+      "id": "id",
+      "name": "name",
+      "description": "description",
+      "type": "type",
+      "memberCount": "member_count",
+      "status": "status",
+      "color": "color",
+      "createdDate": "created_date",
+      "ids": "ids",
+      "deletedCount": "deleted_count"
+    },
+    "activities": {
+      "id": "id",
+      "title": "title",
+      "description": "description",
+      "date": "date",
+      "time": "time",
+      "location": "location",
+      "category": "category",
+      "attendees": "attendees"
+    },
+    "messages": {
+      "id": "id",
+      "subject": "subject",
+      "body": "body",
+      "recipient": "recipient",
+      "recipientCount": "recipient_count",
+      "type": "type",
+      "status": "status",
+      "sentDate": "sent_date",
+      "deliveryRate": "delivery_rate",
+      "openRate": "open_rate",
+      "ids": "ids",
+      "deletedCount": "deleted_count"
+    },
+    "administrators": {
+      "id": "id",
+      "name": "name",
+      "email": "email",
+      "role": "role",
+      "status": "status",
+      "lastLogin": "last_login",
+      "ids": "ids",
+      "deletedCount": "deleted_count"
+    },
+    "session": {
+      "email": "email",
+      "password": "password",
+      "id": "id",
+      "name": "name",
+      "role": "role",
+      "tenantId": "tenant_id"
+    },
+    "profile": {
+      "name": "name",
+      "phone": "phone",
+      "bio": "bio",
+      "id": "id",
+      "email": "email",
+      "role": "role",
+      "tenantId": "tenant_id"
+    }
+  },
+  "runtime_adapter": "cloudflare",
+  "runtime_adapter_options": {
+    "existing_backend_path": "/Users/anthonysarno/Projects/golden-tests/event-concierge/target_v2_gate5d"
+  },
+  "visual_test_viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "visual_diff_tolerance_pct": 0,
+  "interaction_fixtures": [],
+  "replace_specs": {
+    "vite.config.ts": "import { defineConfig } from \"vite\";\nimport react from \"@vitejs/plugin-react-swc\";\nimport path from \"path\";\n\n// https://vitejs.dev/config/\nexport default defineConfig({\n  server: {\n    host: \"::\",\n    port: 8080,\n  },\n  plugins: [react()],\n  resolve: {\n    alias: {\n      \"@\": path.resolve(__dirname, \"./src\"),\n    },\n  },\n});\n"
+  },
+  "generated_components": [
+    {
+      "id": "require_auth_gate",
+      "output_path": "src/components/auth/RequireAuthGate.tsx",
+      "kind": "route_guard",
+      "component_name": "RequireAuthGate",
+      "props": [
+        {
+          "name": "protectedRoutes",
+          "type": "string[]"
+        },
+        {
+          "name": "redirectTo",
+          "type": "string"
+        }
+      ],
+      "protected_paths_prop": "protectedRoutes",
+      "redirect_prop": "redirectTo",
+      "auth_source": {
+        "module": "@/contexts/AuthContext",
+        "hook": "useAuth",
+        "user_field": "user"
+      }
+    }
+  ],
+  "lifecycle_bindings": [],
+  "single_object_get_routes": [
+    {
+      "resource": "session",
+      "path": "/api/session",
+      "identity_field": "id"
+    },
+    {
+      "resource": "profile",
+      "path": "/api/session/profile",
+      "identity_field": "id"
+    }
+  ]
+}

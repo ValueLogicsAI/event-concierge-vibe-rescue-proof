@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+.vite/
+.turbo/
+*.tsbuildinfo
+
+# Local Cloudflare/D1 runtime state
+.wrangler/
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# Browser / test artifacts
+.playwright/
+playwright-report/
+test-results/
+browser-profiles/
+**/user-data-dir/
+
+# Scratchpads and temp
+scratchpad/
+**/scratchpad/**
+tmp/
+temp/
+*.tmp
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary ZIP extraction
+*_extracted/
+*.zip.d/

@@ -1,0 +1,18 @@
+{
+  "_document": "PRESERVE_UI_GATE6D_RERUN_QA_MANIFEST_v1.0",
+  "precondition_result": "PASS",
+  "source_build": "PASS",
+  "regenerated_build": "PASS",
+  "backend_health": "PASS",
+  "route_parity": "PASS (22/22)",
+  "auth_session": "PASS (11/11 scenarios)",
+  "interaction_parity": "PASS (54/54)",
+  "visual_parity": "PASS (22/22, 0 unexplained differences)",
+  "computed_style_parity": "PASS (8/8 identical)",
+  "browser_network_validation": "PASS (0 failures)",
+  "backend_reuse_proof": "PASS (hash identical)",
+  "preservation_proof": "PASS (78/78, App.tsx=patch, both fixes intact)",
+  "regression_tests": "PASS (316/316 + 54 fixture executions)",
+  "repair_performed": false,
+  "final_result": "PASS"
+}

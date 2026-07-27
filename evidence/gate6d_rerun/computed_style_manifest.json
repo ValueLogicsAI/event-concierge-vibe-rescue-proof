@@ -1,0 +1,148 @@
+{
+  "_document": "PRESERVE_UI_GATE6D_RERUN_COMPUTED_STYLE_MANIFEST_v1.0",
+  "elements_compared": [
+    {
+      "element": "pageBackground",
+      "pristine": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgb(251, 250, 248)"
+        }
+      },
+      "regenerated": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgb(251, 250, 248)"
+        }
+      }
+    },
+    {
+      "element": "sidebarBackground",
+      "pristine": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "width": "256px"
+        }
+      },
+      "regenerated": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "width": "256px"
+        }
+      }
+    },
+    {
+      "element": "primaryButton",
+      "pristine": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgb(251, 250, 248)",
+          "color": "rgb(18, 33, 28)",
+          "borderRadius": "10px",
+          "paddingTop": "8px",
+          "paddingLeft": "16px",
+          "fontSize": "14px"
+        }
+      },
+      "regenerated": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgb(251, 250, 248)",
+          "color": "rgb(18, 33, 28)",
+          "borderRadius": "10px",
+          "paddingTop": "8px",
+          "paddingLeft": "16px",
+          "fontSize": "14px"
+        }
+      }
+    },
+    {
+      "element": "goldAccent",
+      "pristine": {
+        "found": true,
+        "values": {
+          "backgroundImage": "linear-gradient(135deg, rgb(212, 174, 84), rgb(172, 138, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "regenerated": {
+        "found": true,
+        "values": {
+          "backgroundImage": "linear-gradient(135deg, rgb(212, 174, 84), rgb(172, 138, 57))",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "element": "typography",
+      "pristine": {
+        "found": true,
+        "values": {
+          "fontFamily": "\"Space Grotesk\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": "600",
+          "letterSpacing": "-0.75px"
+        }
+      },
+      "regenerated": {
+        "found": true,
+        "values": {
+          "fontFamily": "\"Space Grotesk\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": "600",
+          "letterSpacing": "-0.75px"
+        }
+      }
+    },
+    {
+      "element": "borderRadius",
+      "pristine": {
+        "found": true,
+        "values": {
+          "borderRadius": "12px"
+        }
+      },
+      "regenerated": {
+        "found": true,
+        "values": {
+          "borderRadius": "12px"
+        }
+      }
+    },
+    {
+      "element": "modalDialog",
+      "pristine": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgb(251, 250, 248)",
+          "borderRadius": "12px",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px"
+        }
+      },
+      "regenerated": {
+        "found": true,
+        "values": {
+          "backgroundColor": "rgb(251, 250, 248)",
+          "borderRadius": "12px",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px"
+        }
+      }
+    },
+    {
+      "element": "mobileDrawer",
+      "pristine": {
+        "found": false
+      },
+      "regenerated": {
+        "found": false
+      }
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "identical": 8,
+    "result": "PASS"
+  }
+}

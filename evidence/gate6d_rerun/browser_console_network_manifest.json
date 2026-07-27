@@ -1,0 +1,37 @@
+{
+  "_document": "PRESERVE_UI_GATE6D_RERUN_BROWSER_CONSOLE_NETWORK_MANIFEST_v1.0",
+  "route_capture": {
+    "pristine_unexpected_console_errors": 0,
+    "pristine_page_errors": 0,
+    "regenerated_unexpected_console_errors": 0,
+    "regenerated_page_errors": 0
+  },
+  "interaction_capture": {
+    "total_fixtures": 54,
+    "fixtures_with_unexpected_page_errors": 0
+  },
+  "warnings": {
+    "classification": "benign, pre-existing, documented",
+    "items": [
+      "One console 401 per unauthenticated page load (pre-login check, post-logout check) -- correct fail-closed AuthContext behavior, present in both apps' design since Gate 6B.2 (session-rehydration-on-refresh).",
+      "One console.error per notfound-route load ('404 Error: User attempted to access non-existent route:') -- pre-existing, unpatched NotFound.tsx behavior, identical in both apps."
+    ]
+  },
+  "failures": {
+    "console_errors": 0,
+    "page_errors": 0,
+    "unhandled_promise_rejections": 0,
+    "failed_js_chunks": 0,
+    "failed_api_requests": 0,
+    "cors_failures": 0,
+    "hydration_failures": 0,
+    "router_context_failures": 0,
+    "infinite_redirects": 0,
+    "missing_adapter_references": 0,
+    "malformed_api_normalization": 0,
+    "empty_root_dom": 0,
+    "inaccessible_protected_routes": 0,
+    "broken_session_restoration": 0
+  },
+  "result": "PASS"
+}

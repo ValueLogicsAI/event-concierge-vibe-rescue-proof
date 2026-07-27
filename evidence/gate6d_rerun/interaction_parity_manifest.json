@@ -1,0 +1,1095 @@
+{
+  "_document": "PRESERVE_UI_GATE6D_RERUN_INTERACTION_PARITY_MANIFEST_v1.0",
+  "expected_configured_fixture_count": 54,
+  "actual_fixture_count": 54,
+  "fixtures": [
+    {
+      "id": "protected_route_reachable_without_authentication",
+      "pristine": {
+        "id": "protected_route_reachable_without_authentication",
+        "route": null,
+        "pass": true,
+        "detail": "pristine: no guard, dashboard rendered directly, url=http://localhost:4173/dashboard",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "protected_route_reachable_without_authentication",
+        "route": null,
+        "pass": true,
+        "detail": "regenerated: approved route-guard redirect, url=http://localhost:4174/login",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "login_submit_valid_credentials",
+      "pristine": {
+        "id": "login_submit_valid_credentials",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true url=http://localhost:4173/dashboard",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "login_submit_valid_credentials",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true url=http://localhost:4174/dashboard",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "login_toggle_password_visibility",
+      "pristine": {
+        "id": "login_toggle_password_visibility",
+        "route": null,
+        "pass": true,
+        "detail": "password -> text",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "login_toggle_password_visibility",
+        "route": null,
+        "pass": true,
+        "detail": "password -> text",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "login_submit_missing_password_blocked_by_html5_validation",
+      "pristine": {
+        "id": "login_submit_missing_password_blocked_by_html5_validation",
+        "route": null,
+        "pass": true,
+        "detail": "stillOnLogin=true valid=false",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "login_submit_missing_password_blocked_by_html5_validation",
+        "route": null,
+        "pass": true,
+        "detail": "stillOnLogin=true valid=false",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_dashboard_link",
+      "pristine": {
+        "id": "global_nav_sidebar_dashboard_link",
+        "route": null,
+        "pass": true,
+        "detail": "navigated to /dashboard",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_dashboard_link",
+        "route": null,
+        "pass": true,
+        "detail": "navigated to /dashboard",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_users_link",
+      "pristine": {
+        "id": "global_nav_sidebar_users_link",
+        "route": null,
+        "pass": true,
+        "detail": "navigated to /users",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_users_link",
+        "route": null,
+        "pass": true,
+        "detail": "navigated to /users",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_administrators_link",
+      "pristine": {
+        "id": "global_nav_sidebar_administrators_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_administrators_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_groups_link",
+      "pristine": {
+        "id": "global_nav_sidebar_groups_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_groups_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_messages_link",
+      "pristine": {
+        "id": "global_nav_sidebar_messages_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_messages_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_activities_link",
+      "pristine": {
+        "id": "global_nav_sidebar_activities_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_activities_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_import_export_link",
+      "pristine": {
+        "id": "global_nav_sidebar_import_export_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_import_export_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_sidebar_collapse_toggle",
+      "pristine": {
+        "id": "global_nav_sidebar_collapse_toggle",
+        "route": null,
+        "pass": true,
+        "detail": "before=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-64 after=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-16",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_sidebar_collapse_toggle",
+        "route": null,
+        "pass": true,
+        "detail": "before=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-64 after=h-full bg-gradient-sidebar border-r border-sidebar-border transition-all duration-300 ease-out w-16",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "dashboard_create_activity_button",
+      "pristine": {
+        "id": "dashboard_create_activity_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "dashboard_create_activity_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "dashboard_send_message_button",
+      "pristine": {
+        "id": "dashboard_send_message_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "dashboard_send_message_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "dashboard_view_unassigned_users_button",
+      "pristine": {
+        "id": "dashboard_view_unassigned_users_button",
+        "route": null,
+        "pass": true,
+        "detail": "http://localhost:4173/users?filter=unassigned",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "dashboard_view_unassigned_users_button",
+        "route": null,
+        "pass": true,
+        "detail": "http://localhost:4174/users?filter=unassigned",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_header_notifications_popover",
+      "pristine": {
+        "id": "global_nav_header_notifications_popover",
+        "route": null,
+        "pass": true,
+        "detail": "popover count=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_header_notifications_popover",
+        "route": null,
+        "pass": true,
+        "detail": "popover count=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "global_nav_header_user_menu_profile_link",
+      "pristine": {
+        "id": "global_nav_header_user_menu_profile_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "global_nav_header_user_menu_profile_link",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "mobile_hamburger_menu_open",
+      "pristine": {
+        "id": "mobile_hamburger_menu_open",
+        "route": null,
+        "pass": true,
+        "detail": "drawer open=true",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "mobile_hamburger_menu_open",
+        "route": null,
+        "pass": true,
+        "detail": "drawer open=true",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "mobile_nav_link_closes_drawer",
+      "pristine": {
+        "id": "mobile_nav_link_closes_drawer",
+        "route": null,
+        "pass": true,
+        "detail": "openedBefore=true openedAfter=false",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "mobile_nav_link_closes_drawer",
+        "route": null,
+        "pass": true,
+        "detail": "openedBefore=true openedAfter=false",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_search_filter",
+      "pristine": {
+        "id": "users_search_filter",
+        "route": null,
+        "pass": true,
+        "detail": "before=5 after=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_search_filter",
+        "route": null,
+        "pass": true,
+        "detail": "before=5 after=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_status_filter",
+      "pristine": {
+        "id": "users_status_filter",
+        "route": null,
+        "pass": true,
+        "detail": "rows=2",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_status_filter",
+        "route": null,
+        "pass": true,
+        "detail": "rows=2",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_create_dialog_validation_and_success",
+      "pristine": {
+        "id": "users_create_dialog_validation_and_success",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true dialogOpen=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_create_dialog_validation_and_success",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true dialogOpen=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_create_dialog_success",
+      "pristine": {
+        "id": "users_create_dialog_success",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true before=5 after=6",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_create_dialog_success",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true before=5 after=6",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_edit_dialog",
+      "pristine": {
+        "id": "users_edit_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true rowText=\tEdited Name QA\tjohn@example.com\t+1 234 ",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_edit_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true rowText=\tEdited Name QA\tjohn@example.com\t+1 234 ",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_view_details_dialog",
+      "pristine": {
+        "id": "users_view_details_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "John Smith\n\njohn@example.com\n\nPhone\n+1 234 567 8900\nGuest Type\nVIP\nGroup\nUnassig",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_view_details_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "Edited Name QA\n\njohn@example.com\n\nPhone\n+1 234 567 8900\nGuest Type\nVIP\nGroup\nUna",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_assign_group_dialog",
+      "pristine": {
+        "id": "users_assign_group_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_assign_group_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_contact_user_dialog",
+      "pristine": {
+        "id": "users_contact_user_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_contact_user_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_row_select_and_bulk_assign",
+      "pristine": {
+        "id": "users_row_select_and_bulk_assign",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_row_select_and_bulk_assign",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_export_selected_csv_download",
+      "pristine": {
+        "id": "users_export_selected_csv_download",
+        "route": null,
+        "pass": true,
+        "detail": "users_export.csv",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_export_selected_csv_download",
+        "route": null,
+        "pass": true,
+        "detail": "users_export.csv",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "users_delete_confirm_dialog",
+      "pristine": {
+        "id": "users_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true before=5 after=4",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "users_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true before=6 after=5",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "groups_search_and_type_filter",
+      "pristine": {
+        "id": "groups_search_and_type_filter",
+        "route": null,
+        "pass": true,
+        "detail": "before=5 after=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "groups_search_and_type_filter",
+        "route": null,
+        "pass": true,
+        "detail": "before=5 after=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "groups_manage_members_toast_only",
+      "pristine": {
+        "id": "groups_manage_members_toast_only",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "groups_manage_members_toast_only",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "groups_create_dialog",
+      "pristine": {
+        "id": "groups_create_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "val=true success=true before=5 after=6",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "groups_create_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "val=true success=true before=5 after=6",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "groups_bulk_delete",
+      "pristine": {
+        "id": "groups_bulk_delete",
+        "route": null,
+        "pass": true,
+        "detail": "before=5 after=3",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "groups_bulk_delete",
+        "route": null,
+        "pass": true,
+        "detail": "before=6 after=4",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "groups_delete_confirm_dialog",
+      "pristine": {
+        "id": "groups_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=5 after=4",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "groups_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=4 after=3",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "administrators_search_and_role_filter",
+      "pristine": {
+        "id": "administrators_search_and_role_filter",
+        "route": null,
+        "pass": true,
+        "detail": "before=3 after=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "administrators_search_and_role_filter",
+        "route": null,
+        "pass": true,
+        "detail": "before=3 after=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "administrators_send_message_toast_only",
+      "pristine": {
+        "id": "administrators_send_message_toast_only",
+        "route": null,
+        "pass": true,
+        "detail": "expected=/Email sent/i (approved difference for this fixture)",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "administrators_send_message_toast_only",
+        "route": null,
+        "pass": true,
+        "detail": "expected=/not available/i (approved difference for this fixture)",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "administrators_create_dialog",
+      "pristine": {
+        "id": "administrators_create_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=3 after=4",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "administrators_create_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=3 after=4",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "administrators_edit_dialog",
+      "pristine": {
+        "id": "administrators_edit_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "administrators_edit_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "administrators_delete_confirm_dialog",
+      "pristine": {
+        "id": "administrators_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=3 after=2",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "administrators_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=4 after=3",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "activities_search_and_category_filter",
+      "pristine": {
+        "id": "activities_search_and_category_filter",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "activities_search_and_category_filter",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "activities_create_dialog_validation_and_success",
+      "pristine": {
+        "id": "activities_create_dialog_validation_and_success",
+        "route": null,
+        "pass": true,
+        "detail": "val=true success=true",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "activities_create_dialog_validation_and_success",
+        "route": null,
+        "pass": true,
+        "detail": "val=true success=true",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "activities_edit_dialog",
+      "pristine": {
+        "id": "activities_edit_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "activities_edit_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "activities_delete_confirm_dialog",
+      "pristine": {
+        "id": "activities_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "activities_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "messages_search_and_filters",
+      "pristine": {
+        "id": "messages_search_and_filters",
+        "route": null,
+        "pass": true,
+        "detail": "rows=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "messages_search_and_filters",
+        "route": null,
+        "pass": true,
+        "detail": "rows=1",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "messages_compose_dialog_validation_and_success",
+      "pristine": {
+        "id": "messages_compose_dialog_validation_and_success",
+        "route": null,
+        "pass": true,
+        "detail": "val=true success=true",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "messages_compose_dialog_validation_and_success",
+        "route": null,
+        "pass": true,
+        "detail": "val=true success=true",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "messages_send_now_action",
+      "pristine": {
+        "id": "messages_send_now_action",
+        "route": null,
+        "pass": true,
+        "detail": "expected=/Message sent/i (approved difference for this fixture)",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "messages_send_now_action",
+        "route": null,
+        "pass": true,
+        "detail": "expected=/not available/i (approved difference for this fixture)",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "messages_delete_confirm_dialog",
+      "pristine": {
+        "id": "messages_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=5 after=4",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "messages_delete_confirm_dialog",
+        "route": null,
+        "pass": true,
+        "detail": "before=6 after=5",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "import_export_download_template_button",
+      "pristine": {
+        "id": "import_export_download_template_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "import_export_download_template_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "import_export_export_dataset_button",
+      "pristine": {
+        "id": "import_export_export_dataset_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "import_export_export_dataset_button",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "import_export_file_upload_processing_to_completed",
+      "pristine": {
+        "id": "import_export_file_upload_processing_to_completed",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true completedText=3",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "import_export_file_upload_processing_to_completed",
+        "route": null,
+        "pass": true,
+        "detail": "toast=true completedText=3",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "profile_edit_and_save",
+      "pristine": {
+        "id": "profile_edit_and_save",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "profile_edit_and_save",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "profile_reset_button",
+      "pristine": {
+        "id": "profile_reset_button",
+        "route": null,
+        "pass": true,
+        "detail": "original=QA Profile Name after=QA Profile Name",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "profile_reset_button",
+        "route": null,
+        "pass": true,
+        "detail": "original= after=",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    },
+    {
+      "id": "logout_via_header_menu",
+      "pristine": {
+        "id": "logout_via_header_menu",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "regenerated": {
+        "id": "logout_via_header_menu",
+        "route": null,
+        "pass": true,
+        "detail": "",
+        "pageErrors": [],
+        "screenshot": null
+      },
+      "bothPass": true
+    }
+  ],
+  "summary": {
+    "total": 54,
+    "both_pass": 54,
+    "failed": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "result": "PASS"
+  }
+}

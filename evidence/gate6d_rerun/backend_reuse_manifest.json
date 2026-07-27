@@ -1,0 +1,14 @@
+{
+  "_document": "PRESERVE_UI_GATE6D_RERUN_BACKEND_REUSE_MANIFEST_v1.0",
+  "backend_path": "/Users/anthonysarno/Projects/golden-tests/event-concierge/target_v2_gate5d",
+  "exclusions": [
+    "node_modules/",
+    ".wrangler/ (local D1 runtime state + dev caches, per the backend's own .gitignore)"
+  ],
+  "hash_command": "find . -type f -not -path './node_modules/*' -not -path './.wrangler/*' -print0 | sort -z | xargs -0 shasum -a 256 | shasum -a 256",
+  "aggregate_hash_before": "2c1fdf4a370f76bb70a6f59d93a8deba98353f529d87f21045cc808d179cd727",
+  "aggregate_hash_after": "2c1fdf4a370f76bb70a6f59d93a8deba98353f529d87f21045cc808d179cd727",
+  "match": true,
+  "note": "D1 database CONTENT (not files) was mutated by real interaction fixtures (create/edit/delete flows) during this gate's execution, as expected for an application wired to a real, stateful backend -- and was reset to the original seed content (via wrangler d1 execute against .wrangler/state, excluded from this hash) before final measurement, for a clean baseline. No backend SOURCE FILE was ever written to.",
+  "result": "PASS -- backend source tree byte-identical before and after Gate 6D"
+}
