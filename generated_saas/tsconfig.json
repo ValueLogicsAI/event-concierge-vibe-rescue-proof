@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "lib": [
+      "ES2022",
+      "WebWorker"
+    ],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": false,
+    "outDir": ".tsc_out",
+    "rootDir": "."
+  },
+  "include": [
+    "*.ts",
+    "types/*.d.ts"
+  ]
+}

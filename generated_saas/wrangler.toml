@@ -1,0 +1,52 @@
+# wrangler.toml — Event Concierge Production Platform
+# Generated: 2026-07-28T02:17:41Z by emit_saas_platform.py v1.1.0
+# Trade Secret / Confidential: ValueLogics.ai LLC
+
+# ── Shared D1 database ────────────────────────────────────────────────────────
+
+# Run first:
+# wrangler d1 create event-concierge-db
+# wrangler d1 execute event-concierge-db --file=d1_schema.sql --remote
+
+# ── Auth Worker ───────────────────────────────────────────────────────────────
+# wrangler deploy --config wrangler.toml --name event-concierge-auth-worker
+
+name = "event-concierge-auth-worker"
+main = "auth-worker.ts"
+compatibility_date = "2024-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "event-concierge-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+[vars]
+JWT_SECRET = "CHANGE_THIS_TO_RANDOM_64_CHAR_SECRET"
+APP_BASE_URL = "https://event-concierge.valuelogics.ai"
+SENDGRID_API_KEY = "YOUR_SENDGRID_API_KEY"
+
+# ── Provisioning Worker ───────────────────────────────────────────────────────
+# wrangler deploy --config wrangler-provisioning.toml
+
+# [wrangler-provisioning.toml]
+# name = "event-concierge-provisioning-worker"
+# main = "provisioning-worker.ts"
+# compatibility_date = "2024-01-01"
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "event-concierge-db"
+# database_id = "YOUR_D1_DATABASE_ID"
+# [vars]
+# STRIPE_WEBHOOK_SECRET = "YOUR_STRIPE_WEBHOOK_SECRET"
+# SENDGRID_API_KEY = "YOUR_SENDGRID_API_KEY"
+# JWT_SECRET = "SAME_SECRET_AS_AUTH_WORKER"
+# APP_BASE_URL = "https://event-concierge.valuelogics.ai"
+# AUTH_WORKER_URL = "https://event-concierge-auth.valuelogics.ai"
+
+# ── Routes ────────────────────────────────────────────────────────────────────
+# Configure in Cloudflare dashboard after deploy:
+#
+# event-concierge.valuelogics.ai/auth/*          → event-concierge-auth-worker
+# event-concierge.valuelogics.ai/provision/*     → event-concierge-provisioning-worker
+# event-concierge.valuelogics.ai/portal/*        → CF Pages (customer-portal.html)
+# event-concierge.valuelogics.ai/admin           → CF Pages (admin-portal.html)

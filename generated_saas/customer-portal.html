@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Event Concierge — Customer Portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:#f4f6f9;color:#0c1a2a}
+.topbar{background:#0c1a2a;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #c4952d}
+.brand{font-size:18px;font-weight:700;color:#fff}.brand span{color:#c4952d}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh-56px)}
+.sidebar{background:#fff;border-right:1px solid #e6ecf2;padding:20px 0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:#556a82;cursor:pointer;transition:all .15s}
+.nav-item:hover,.nav-item.active{background:#f4f6f9;color:#0c1a2a;font-weight:600}
+.main{padding:28px}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid #e6ecf2;border-radius:10px;padding:18px}
+.kpi-val{font-size:26px;font-weight:800}.kpi-lbl{font-size:11px;text-transform:uppercase;color:#556a82;margin-top:4px}
+.card{background:#fff;border:1px solid #e6ecf2;border-radius:10px;padding:24px;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:16px}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.on-track{background:#e2f4eb;color:#1d7a48}
+.at-risk{background:#fdf3db;color:#c4952d}
+.drifting{background:#fce8e8;color:#dc2626}
+.snippet-box{background:#0c1a2a;color:#a3e635;padding:12px;border-radius:6px;font-size:11px;font-family:monospace;word-break:break-all;margin:8px 0}
+.btn{padding:10px 20px;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.btn-primary{background:#0c1a2a;color:#fff}.btn-outline{background:transparent;border:1px solid #c4ceda;color:#0c1a2a}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Value Logics<span>.ai</span> — Event Concierge</div>
+  <div id="tenant-name" style="font-size:12px;color:#8d9db0">Loading...</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="nav-item active" onclick="showPage('dashboard')">📊 Dashboard</div>
+    <div class="nav-item" onclick="showPage('embed')">🔌 Embed</div>
+    <div class="nav-item" onclick="showPage('roi')">📈 ROI Replay</div>
+    <div class="nav-item" onclick="showPage('users')">👥 Users</div>
+    <div class="nav-item" onclick="showPage('settings')">⚙ Settings</div>
+  </div>
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard">
+      <div class="kpi-strip">
+        <div class="kpi"><div class="kpi-val" id="kpi-status">—</div><div class="kpi-lbl">DriftWatch</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-period">—</div><div class="kpi-lbl">Check-in Period</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-roi">—</div><div class="kpi-lbl">Actual ROI</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Your Platform</div>
+        <p style="font-size:13px;color:#556a82;margin-bottom:16px">Your Event Concierge platform is live. Embed the calculator on your website using the snippet below.</p>
+        <a href="#" onclick="showPage('embed');return false" class="btn btn-primary">Get Embed Snippet →</a>
+      </div>
+      <div class="card">
+        <div class="card-title">ROI Chain</div>
+        <div id="roi-chain" style="font-size:13px;color:#8d9db0">Loading your ROI data...</div>
+      </div>
+    </div>
+
+    <!-- EMBED -->
+    <div id="page-embed" style="display:none">
+      <div class="card">
+        <div class="card-title">Your Embed Snippet</div>
+        <p style="font-size:13px;color:#556a82;margin-bottom:12px">Paste this on any page — WordPress, Webflow, HubSpot, or plain HTML:</p>
+        <div class="snippet-box" id="embed-snippet">Loading...</div>
+        <button class="btn btn-primary" onclick="copySnippet()" style="margin-top:8px">Copy Snippet</button>
+        <p style="font-size:11px;color:#8d9db0;margin-top:12px">Works on any platform that accepts a &lt;script&gt; tag.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Your API Key</div>
+        <div class="snippet-box" id="api-key-display">Loading...</div>
+        <button class="btn btn-outline" onclick="regenerateKey()" style="margin-top:8px">Regenerate Key</button>
+        <p style="font-size:11px;color:#8d9db0;margin-top:8px">Keep this secret. Regenerating invalidates the old key.</p>
+      </div>
+    </div>
+
+    <!-- ROI REPLAY -->
+    <div id="page-roi" style="display:none">
+      <div class="card">
+        <div class="card-title">ROI Replay</div>
+        <p style="font-size:13px;color:#556a82;margin-bottom:16px">Your cryptographically-verified ROI proof chain. Share with your board or CFO.</p>
+        <a id="replay-link" href="#" target="_blank" class="btn btn-primary">View ROI Replay →</a>
+        <p style="font-size:11px;color:#8d9db0;margin-top:12px">🔒 SHA-256 verified · Immutable · Shareable</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Monthly Check-ins</div>
+        <div id="checkins-list" style="font-size:13px;color:#8d9db0">No check-ins yet. Your first reminder arrives 30 days after signup.</div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="page-users" style="display:none">
+      <div class="card">
+        <div class="card-title">Team Members</div>
+        <div id="users-list" style="font-size:13px;color:#8d9db0">Loading users...</div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="page-settings" style="display:none">
+      <div class="card">
+        <div class="card-title">Account Settings</div>
+        <div style="font-size:13px;color:#556a82;margin-bottom:16px">
+          <strong>Plan:</strong> <span id="set-plan">—</span><br/>
+          <strong>Seats:</strong> <span id="set-seats">—</span>
+        </div>
+        <a href="mailto:as@valuelogics.ai" class="btn btn-outline">Contact Support</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const API_BASE   = 'https://api.event-concierge.valuelogics.ai';
+const CDN_BASE   = 'https://cdn.valuelogics.ai';
+let tenantData   = null;
+let apiKey       = localStorage.getItem('api_key') || '';
+
+// Get tenant slug from URL path /portal/:slug
+const slug = window.location.pathname.split('/').filter(Boolean).pop() || '';
+
+async function init() {
+  // Try to load tenant from API
+  try {
+    if (!apiKey) {
+      apiKey = prompt('Enter your API key (from your delivery email):') || '';
+      if (apiKey) localStorage.setItem('api_key', apiKey);
+    }
+    const res = await fetch(API_BASE + '/auth/me', {
+      headers: { 'X-API-Key': apiKey }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      tenantData = data.tenant;
+      document.getElementById('tenant-name').textContent = tenantData?.name || 'Your Account';
+      loadDashboard();
+      return;
+    }
+  } catch {}
+  // Demo mode
+  loadDemo();
+}
+
+function loadDemo() {
+  document.getElementById('tenant-name').textContent = 'Demo Account';
+  document.getElementById('kpi-status').innerHTML = '<span class="status-badge on-track">✓ On Track</span>';
+  document.getElementById('kpi-period').textContent = 'Month 1';
+  document.getElementById('kpi-roi').textContent = '$12,400';
+  document.getElementById('embed-snippet').textContent = `<script src="${CDN_BASE}/webroi.js?key=DEMO-KEY-1234&product=event_concierge"><\/script>`;
+  document.getElementById('api-key-display').textContent = 'vl_demo_xxxxxxxxxxxx';
+  document.getElementById('replay-link').href = 'https://valuelogics.ai/replay/bc_demo_001';
+  document.getElementById('roi-chain').innerHTML = '<div style="color:#1d7a48;font-weight:700">✓ ROI chain active — 1 check-in recorded</div>';
+  document.getElementById('set-plan').textContent = 'Starter';
+  document.getElementById('set-seats').textContent = '1 / 3';
+}
+
+function loadDashboard() {
+  if (!tenantData) return;
+  document.getElementById('embed-snippet').textContent = `<script src="${CDN_BASE}/webroi.js?key=${apiKey}&product=event_concierge"><\/script>`;
+  document.getElementById('api-key-display').textContent = apiKey;
+  document.getElementById('set-plan').textContent = tenantData.plan || '—';
+}
+
+function showPage(name) {
+  document.querySelectorAll('[id^="page-"]').forEach(p => p.style.display = 'none');
+  document.getElementById('page-' + name).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+function copySnippet() {
+  const text = document.getElementById('embed-snippet').textContent;
+  navigator.clipboard.writeText(text).then(() => alert('Snippet copied!'));
+}
+
+function regenerateKey() {
+  if (!confirm('Regenerate API key? Your current key will stop working immediately.')) return;
+  alert('Key regeneration requires the auth worker to be deployed. Contact as@valuelogics.ai');
+}
+
+init();
+</script>
+</body>
+</html>

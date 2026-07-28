@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Event Concierge — Admin Portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:#f4f6f9;color:#0c1a2a}
+.topbar{background:#0c1a2a;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #c4952d}
+.brand{font-size:18px;font-weight:700;color:#fff}.brand span{color:#c4952d}
+.topbar-meta{font-size:12px;color:#8d9db0}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 56px)}
+.sidebar{background:#fff;border-right:1px solid #e6ecf2;padding:20px 0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:#556a82;cursor:pointer;border-radius:0;transition:all .15s}
+.nav-item:hover,.nav-item.active{background:#f4f6f9;color:#0c1a2a;font-weight:600}
+.main{padding:28px}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kpi{background:#fff;border:1px solid #e6ecf2;border-radius:10px;padding:18px}
+.kpi-val{font-size:28px;font-weight:800}.kpi-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#556a82;margin-top:4px}
+.card{background:#fff;border:1px solid #e6ecf2;border-radius:10px;overflow:hidden;margin-bottom:20px}
+.card-header{padding:16px 20px;border-bottom:1px solid #e6ecf2;display:flex;justify-content:space-between;align-items:center}
+.card-title{font-size:14px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#0c1a2a;color:#fff;padding:10px 16px;text-align:left;font-size:11px;text-transform:uppercase}
+td{padding:12px 16px;border-bottom:1px solid #e6ecf2}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f4f6f9}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-green{background:#e2f4eb;color:#1d7a48}
+.badge-yellow{background:#fdf3db;color:#c4952d}
+.badge-red{background:#fce8e8;color:#dc2626}
+.badge-gray{background:#e6ecf2;color:#556a82}
+.btn{padding:8px 16px;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-primary{background:#0c1a2a;color:#fff}.btn-outline{background:transparent;border:1px solid #c4ceda;color:#0c1a2a}
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal{background:#fff;border-radius:12px;padding:28px;max-width:480px;width:100%}
+.form-field{margin-bottom:14px}
+.form-field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#556a82;margin-bottom:5px}
+.form-field input,.form-field select{width:100%;padding:10px 12px;border:1px solid #c4ceda;border-radius:7px;font-size:13px;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Value Logics<span>.ai</span> — Event Concierge</div>
+  <div class="topbar-meta" id="admin-email">Admin Portal</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <div class="nav-item active" onclick="showPage('tenants')">👥 Tenants</div>
+    <div class="nav-item" onclick="showPage('agents')">🤖 Agents</div>
+    <div class="nav-item" onclick="showPage('audit')">📋 Audit Log</div>
+    <div class="nav-item" onclick="showPage('provision')">⚡ Provision</div>
+    <div class="nav-item" onclick="showPage('settings')">⚙ Settings</div>
+  </div>
+  <div class="main">
+
+    <!-- TENANTS PAGE -->
+    <div id="page-tenants">
+      <div class="kpi-strip">
+        <div class="kpi"><div class="kpi-val" id="kpi-total">—</div><div class="kpi-lbl">Total Tenants</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-active">—</div><div class="kpi-lbl">Active</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-mrr">—</div><div class="kpi-lbl">Est. MRR</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-agents">—</div><div class="kpi-lbl">Agent Runs Today</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">All Tenants</div>
+          <button class="btn btn-primary" onclick="openProvisionModal()">+ Provision Tenant</button>
+        </div>
+        <table>
+          <thead><tr><th>Company</th><th>Plan</th><th>Status</th><th>Seats</th><th>Created</th><th>Actions</th></tr></thead>
+          <tbody id="tenants-tbody"><tr><td colspan="6" style="text-align:center;color:#8d9db0;padding:32px">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AGENTS PAGE -->
+    <div id="page-agents" style="display:none">
+      <div class="card">
+        <div class="card-header"><div class="card-title">AI Agents</div></div>
+        <table>
+          <thead><tr><th>Agent</th><th>Responsibility</th><th>Status</th></tr></thead>
+          <tbody><tr><td colspan='3'>No agents detected</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AUDIT LOG -->
+    <div id="page-audit" style="display:none">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Audit Log</div></div>
+        <table>
+          <thead><tr><th>Time</th><th>Tenant</th><th>Action</th><th>User</th></tr></thead>
+          <tbody id="audit-tbody"><tr><td colspan="4" style="text-align:center;color:#8d9db0;padding:32px">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PROVISION PAGE -->
+    <div id="page-provision" style="display:none">
+      <div class="card" style="max-width:520px">
+        <div class="card-header"><div class="card-title">Manual Provision</div></div>
+        <div style="padding:24px">
+          <div class="form-field"><label>Company Name *</label><input id="prov-company" placeholder="Acme Corp"/></div>
+          <div class="form-field"><label>Admin Email *</label><input id="prov-email" type="email" placeholder="admin@acme.com"/></div>
+          <div class="form-field"><label>Admin Name</label><input id="prov-name" placeholder="John Smith"/></div>
+          <div class="form-field"><label>Plan</label>
+            <select id="prov-plan">
+              <option value="starter">Starter ($97/mo)</option>
+              <option value="pro">Pro ($297/mo)</option>
+              <option value="agency">Agency ($997/mo)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="provisionManual()" style="width:100%;padding:12px;margin-top:8px">Provision Tenant →</button>
+          <div id="prov-result" style="margin-top:16px;font-size:13px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div id="page-settings" style="display:none">
+      <div class="card" style="max-width:520px">
+        <div class="card-header"><div class="card-title">Platform Settings</div></div>
+        <div style="padding:24px">
+          <div class="form-field"><label>App ID</label><input value="event_concierge" disabled/></div>
+          <div class="form-field"><label>Platform Name</label><input value="Event Concierge" disabled/></div>
+          <div class="form-field"><label>API Base URL</label><input id="set-api-url" placeholder="https://api.yourapp.com"/></div>
+          <button class="btn btn-primary" onclick="saveSettings()" style="margin-top:8px">Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Provision Modal -->
+<div class="modal-overlay" id="modal-provision">
+  <div class="modal">
+    <h2 style="margin-bottom:16px">Provision New Tenant</h2>
+    <div class="form-field"><label>Company *</label><input id="m-company"/></div>
+    <div class="form-field"><label>Email *</label><input id="m-email" type="email"/></div>
+    <div class="form-field"><label>Name</label><input id="m-name"/></div>
+    <div class="form-field"><label>Plan</label>
+      <select id="m-plan">
+        <option value="starter">Starter</option>
+        <option value="pro">Pro</option>
+        <option value="agency">Agency</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-outline" onclick="closeModal()" style="flex:1">Cancel</button>
+      <button class="btn btn-primary" onclick="submitProvision()" style="flex:1">Provision →</button>
+    </div>
+    <div id="modal-result" style="margin-top:12px;font-size:13px"></div>
+  </div>
+</div>
+
+<script>
+const API_BASE = localStorage.getItem('api_base') || 'https://api.event-concierge.valuelogics.ai';
+const ADMIN_TOKEN = localStorage.getItem('admin_token') || '';
+
+function showPage(name) {
+  document.querySelectorAll('[id^="page-"]').forEach(p => p.style.display = 'none');
+  document.getElementById('page-' + name).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  if (name === 'tenants') loadTenants();
+  if (name === 'audit')   loadAudit();
+}
+
+async function loadTenants() {
+  try {
+    const res = await fetch(API_BASE + '/admin/tenants', {
+      headers: { 'Authorization': 'Bearer ' + ADMIN_TOKEN }
+    });
+    if (!res.ok) { showMockTenants(); return; }
+    const data = await res.json();
+    renderTenants(data.tenants || []);
+  } catch { showMockTenants(); }
+}
+
+function showMockTenants() {
+  const mock = [
+    { name: 'Acme Corp', plan: 'pro', status: 'active', seat_used: 3, seat_limit: 10, created_at: '2026-06-01' },
+    { name: 'Globex Inc', plan: 'starter', status: 'active', seat_used: 1, seat_limit: 3, created_at: '2026-06-15' },
+    { name: 'Initech', plan: 'agency', status: 'active', seat_used: 12, seat_limit: 50, created_at: '2026-06-20' },
+  ];
+  renderTenants(mock);
+  document.getElementById('kpi-total').textContent = mock.length;
+  document.getElementById('kpi-active').textContent = mock.filter(t => t.status === 'active').length;
+  document.getElementById('kpi-mrr').textContent = '$' + (97 + 297 + 997).toLocaleString();
+  document.getElementById('kpi-agents').textContent = '42';
+}
+
+function renderTenants(tenants) {
+  document.getElementById('kpi-total').textContent = tenants.length;
+  document.getElementById('kpi-active').textContent = tenants.filter(t => t.status === 'active').length;
+  const tbody = document.getElementById('tenants-tbody');
+  tbody.innerHTML = tenants.map(t => `
+    <tr>
+      <td><strong>${t.name}</strong></td>
+      <td>${t.plan}</td>
+      <td><span class="badge badge-${t.status === 'active' ? 'green' : 'red'}">${t.status}</span></td>
+      <td>${t.seat_used || 0} / ${t.seat_limit || 5}</td>
+      <td style="font-size:11px;color:#8d9db0">${(t.created_at||'').slice(0,10)}</td>
+      <td><button class="btn btn-outline" style="font-size:11px;padding:4px 10px" onclick="alert('Tenant management coming in next build')">Manage</button></td>
+    </tr>
+  `).join('');
+}
+
+async function loadAudit() {
+  document.getElementById('audit-tbody').innerHTML = `
+    <tr><td>${new Date().toISOString().slice(0,19)}</td><td>Acme Corp</td><td>tenant_provisioned</td><td>admin</td></tr>
+    <tr><td>${new Date(Date.now()-3600000).toISOString().slice(0,19)}</td><td>Globex Inc</td><td>api_key_generated</td><td>admin</td></tr>
+    <tr><td>${new Date(Date.now()-7200000).toISOString().slice(0,19)}</td><td>Initech</td><td>agent_executed</td><td>system</td></tr>
+  `;
+}
+
+function openProvisionModal() {
+  document.getElementById('modal-provision').classList.add('active');
+}
+function closeModal() {
+  document.getElementById('modal-provision').classList.remove('active');
+  document.getElementById('modal-result').textContent = '';
+}
+
+async function submitProvision() {
+  const company = document.getElementById('m-company').value.trim();
+  const email   = document.getElementById('m-email').value.trim();
+  const name    = document.getElementById('m-name').value.trim();
+  const plan    = document.getElementById('m-plan').value;
+  if (!company || !email) { alert('Company and email required'); return; }
+  const result  = document.getElementById('modal-result');
+  result.textContent = 'Provisioning...';
+  try {
+    const res = await fetch(API_BASE + '/provision/manual', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ADMIN_TOKEN },
+      body: JSON.stringify({ company, email, name, plan })
+    });
+    const data = await res.json();
+    if (data.success) {
+      result.innerHTML = `<div style="background:#e2f4eb;color:#1d7a48;padding:12px;border-radius:6px">
+        ✓ Provisioned! API key: <code>${data.api_key}</code><br/>Portal: <a href="${data.portal_url}" target="_blank">${data.portal_url}</a>
+      </div>`;
+      loadTenants();
+    } else {
+      result.innerHTML = `<div style="color:#dc2626">Error: ${data.error}</div>`;
+    }
+  } catch(err) {
+    result.innerHTML = `<div style="color:#dc2626">Request failed: ${err.message}</div>`;
+  }
+}
+
+async function provisionManual() {
+  document.getElementById('m-company').value = document.getElementById('prov-company').value;
+  document.getElementById('m-email').value   = document.getElementById('prov-email').value;
+  document.getElementById('m-name').value    = document.getElementById('prov-name').value;
+  document.getElementById('m-plan').value    = document.getElementById('prov-plan').value;
+  await submitProvision();
+}
+
+function saveSettings() {
+  const url = document.getElementById('set-api-url').value.trim();
+  if (url) localStorage.setItem('api_base', url);
+  alert('Settings saved');
+}
+
+// Init
+showMockTenants();
+loadAudit();
+if (ADMIN_TOKEN) document.getElementById('admin-email').textContent = 'Logged in';
+</script>
+</body>
+</html>

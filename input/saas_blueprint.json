@@ -1,0 +1,16 @@
+{
+  "app_id": "event_concierge",
+  "name": "Event Concierge",
+  "decision": "GO",
+  "detected_forms": [],
+  "agent_candidates": [],
+  "party_model": {
+    "profile": "core",
+    "tenant_owner_type": "organization",
+    "user_party_type": "person",
+    "default_relationship": "member_of",
+    "admin_relationship": "administrator_of",
+    "subscriber_party_type": "organization",
+    "entitlement_owner": "subscriber_party"
+  }
+}
