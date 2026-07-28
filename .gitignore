@@ -53,3 +53,5 @@ yarn-error.log*
 # Temporary ZIP extraction
 *_extracted/
 *.zip.d/
+
+generated_saas/portal-dist/
